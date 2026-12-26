@@ -1,0 +1,208 @@
+{
+  "runs": [
+    {
+      "id": "TUR_Console_1500",
+      "short_name": "三键控制台 · 1500",
+      "category": "原版中文 · 三键控制台资源实测",
+      "tag": "TUR",
+      "date_run": "2026-12-25",
+      "title": "奥斯曼（TUR）三键控制台扩张实测：1444.11.11 → 1500.01.01",
+      "summary": "仅允许使用 powerpoints / cash / manpower 三项资源命令，零其他作弊、零 S/L、零自动围城，一命打到精确 1500.01.01。终局直辖 50 省、发展度 473、科技 8/8/8、进攻+人文双理念满、常备 204k 满编大军。",
+      "badges": [
+        { "text": "仅三键控制台", "cls": "gold" },
+        { "text": "零 S/L 回档", "cls": "ok" },
+        { "text": "科技 8/8/8", "cls": "blue" },
+        { "text": "进攻 7/7 + 人文 7/7", "cls": "blue" }
+      ],
+      "saves": [
+        "D:/Projects/EU4 Mod/playtest/TUR_Console_1500/TURC_1450.eu4",
+        "D:/Projects/EU4 Mod/playtest/TUR_Console_1500/TURC_1460.eu4",
+        "D:/Projects/EU4 Mod/playtest/TUR_Console_1500/TURC_1470.eu4",
+        "D:/Projects/EU4 Mod/playtest/TUR_Console_1500/TURC_1480.eu4",
+        "D:/Projects/EU4 Mod/playtest/TUR_Console_1500/TURC_1490.eu4",
+        "D:/Projects/EU4 Mod/playtest/TUR_Console_1500/TURC_1500.eu4"
+      ],
+      "screenshots": [
+        {
+          "src": "D:/Projects/EU4 Mod/playtest/TUR_Console_1500/final_1500.png",
+          "title": "终局全景政治图（1500.01.05）",
+          "caption": "拉远全景无弹窗，展示巴尔干—安纳托利亚—东安纳托利亚—克里米亚完整帝国版图（50 省，204k 陆军，科技 8/8/8）。"
+        },
+        {
+          "src": "D:/Projects/EU4 Mod/playtest/TUR_Console_1500/mid_1475.png",
+          "title": "中期全景政治图（1476.02.09）",
+          "caption": "接纳文艺复兴、点亮奥斯曼 +33% 围城能力并拿下科索沃金矿后的中期帝国格局。"
+        },
+        {
+          "src": "D:/Projects/EU4 Mod/playtest/TUR_MCP/hum_complete_1484.png",
+          "title": "进攻 + 人文双理念 7/7 满编与政策解锁（1484）",
+          "caption": "行政 7 级后点满人文理念 7/7 并解锁解放法案政策，彻底根治后期叛乱。"
+        },
+        {
+          "src": "D:/Projects/EU4 Mod/playtest/TUR_MCP/map_1493_oct.png",
+          "title": "克里米亚 + 白羊 + 詹达尔三线齐推战局（1493.10）",
+          "caption": "204k 满编大军含雇佣兵火炮同时推进克里米亚、东安纳托利亚与叙利亚战线。"
+        }
+      ],
+      "notes": [
+        {
+          "title": "1. 埃及行省与 200+ 省目标未达成原因",
+          "body": "1450–1466 无宣战理由对马穆鲁克停滞 16 年；1476–1488 宣杜勒卡迪尔拉入非共战国马穆鲁克（割地 2× 战分）再耗 12 年，导致未能在前期完成击败马穆鲁克任务链触发 flavor_tur.242 埃及行省。"
+        },
+        {
+          "title": "2. 1476 白羊+黑羊 +60% 战分误发 0 分白和（已定位并修复）",
+          "body": "和平界面 0 分白和同样亮绿勾，前期行坐标偏移导致白白放走约 10–15 省战果。随后加入 prev_ws 战分数字像素差分守卫（ws != prev_ws 且 ws != base_ws），配合实测精确行坐标 x=180, y=[552, 578, 604, 630, 656]，后续和谈 100% 稳定。"
+        },
+        {
+          "title": "3. 外交搜索框拦截 f 行军与字符串日期比较 Bug",
+          "body": "外交窗口关闭红叉实为 (533, 174) 而非 (532, 160)，未关闭时 f <pid> 会被「在此搜索……」吞掉（1496–1498 损失 2 年战机）；另发现 step_game 字符串比较 \"1477.7.1\" >= \"1477.11.1\" 误判，已汇总提交给核心工具链升级。"
+        },
+        {
+          "title": "4. 制海权与孤岛困兵教训",
+          "body": "威尼斯/马穆鲁克舰队封锁海峡后，37k 萨鲁汗军被困莫雷亚长达 15 年。下轮开局 1445 年即应一次性合编 60+ 艘桨帆大舰队夺取绝对制海权。"
+        }
+      ]
+    },
+    {
+      "id": "TUR_MCP_V3",
+      "short_name": "纯手打 V3 · 1500",
+      "category": "原版中文 · 纯净无作弊实测（V3）",
+      "tag": "TUR",
+      "date_run": "2026-12-24",
+      "title": "奥斯曼（TUR）纯净无作弊长跑实测 V3：1444 → 1500.01.01",
+      "summary": "零控制台命令、零 S/L、零自动围城纯净跑完 1500.01.01。终局直辖 33 省、发展度 304、月收入 25.94 杜卡特、0 贷款、科技 8/7/8。",
+      "badges": [
+        { "text": "零控制台纯净", "cls": "ok" },
+        { "text": "零 S/L 回档", "cls": "ok" },
+        { "text": "0 贷款健康财政", "cls": "gold" },
+        { "text": "科技 8/7/8", "cls": "blue" }
+      ],
+      "saves": [
+        "D:/Projects/EU4 Mod/playtest/TUR_MCP_V3/TURV3_1450.eu4",
+        "D:/Projects/EU4 Mod/playtest/TUR_MCP_V3/TURV3_1460.eu4",
+        "D:/Projects/EU4 Mod/playtest/TUR_MCP_V3/TURV3_1470.eu4",
+        "D:/Projects/EU4 Mod/playtest/TUR_MCP_V3/TURV3_1480.eu4",
+        "D:/Projects/EU4 Mod/playtest/TUR_MCP_V3/TURV3_1490.eu4",
+        "D:/Projects/EU4 Mod/playtest/TUR_MCP_V3/TURV3_1500.eu4"
+      ],
+      "screenshots": [
+        {
+          "src": "D:/Projects/EU4 Mod/playtest/TUR_MCP_V3/final_1500.png",
+          "title": "V3 终局全景（1500.01.01）",
+          "caption": "纯手打 1500 年终局：33 省、发展度 304、月收入 25.94、0 贷款。"
+        },
+        {
+          "src": "D:/Projects/EU4 Mod/playtest/TUR_MCP_V3/anatolia_1478.png",
+          "title": "安纳托利亚中期推进（1478）",
+          "caption": "中期稳步消化安纳托利亚与巴尔干。"
+        },
+        {
+          "src": "D:/Projects/EU4 Mod/playtest/TUR_MCP_V3/mam_peace_1495.png",
+          "title": "马穆鲁克和谈节点（1495）",
+          "caption": "后期对马穆鲁克作战与和谈界面实录。"
+        },
+        {
+          "src": "D:/Projects/EU4 Mod/playtest/TUR_MCP_V3/ideas_1492.png",
+          "title": "科技与理念面板（1492）",
+          "caption": "纯净档科技与理念发育实况。"
+        }
+      ],
+      "notes": [
+        {
+          "title": "1. 财政极稳但扩张偏保守",
+          "body": "V3 全程维持 0 贷款与 25.94 杜卡特健康月收入，但因海军散落各港未能合编以及陆军保守拉扯，终局停留在 33 省，促成了后续 eu4-play-mcp v1.2 舰队/军团一键集结合编原语的研发。"
+        },
+        {
+          "title": "2. 关键基线价值",
+          "body": "作为 100% 纯净无控制台的 56 年完整跑通基准线，为三键控制台极限测试提供了清晰的对照锚点。"
+        }
+      ]
+    },
+    {
+      "id": "TUR_Neon",
+      "short_name": "埃及行省专项 · 1500",
+      "category": "原版中文 · 埃及行省机制验证",
+      "tag": "TUR",
+      "date_run": "2026-12-18",
+      "title": "奥斯曼（TUR）埃及行省（flavor_tur.242）事件链实测：1444 → 1500",
+      "summary": "成功跑通奥斯曼击败马穆鲁克解锁 cb_ottoman_invasion、占领开罗触发 flavor_tur.242 一键成立埃及核心行省（EGY）全流程，并归档至 1500.01.01。",
+      "badges": [
+        { "text": "已触发埃及行省 EGY", "cls": "gold" },
+        { "text": "flavor_tur.242 验真", "cls": "ok" },
+        { "text": "科技 7/6/8", "cls": "blue" }
+      ],
+      "saves": [
+        "D:/Projects/EU4 Mod/playtest/TUR_Neon/neon_1461_01_01_pre_bk.eu4",
+        "D:/Projects/EU4 Mod/playtest/TUR_Neon/neon_1468_07_01_cairo_siege.eu4",
+        "D:/Projects/EU4 Mod/playtest/TUR_Neon/node2_egy_eyalet.eu4",
+        "D:/Projects/EU4 Mod/playtest/TUR_Neon/node3_1500_final.eu4"
+      ],
+      "screenshots": [
+        {
+          "src": "D:/Projects/EU4 Mod/playtest/TUR_Neon/node2_flavor_242.png",
+          "title": "flavor_tur.242 埃及核心行省事件触发实拍",
+          "caption": "成功占领开罗并触发奥斯曼专属埃及行省建立事件。"
+        },
+        {
+          "src": "D:/Projects/EU4 Mod/playtest/TUR_Neon/node2_egy_map.png",
+          "title": "埃及行省（EGY）成立后政区图",
+          "caption": "一口吞并埃及全境纳入核心行省体系。"
+        },
+        {
+          "src": "D:/Projects/EU4 Mod/playtest/TUR_Neon/node3_1500_map.png",
+          "title": "1500 年终局地图",
+          "caption": "含埃及行省（EGY）属国版图的 1500 年终局态势。"
+        },
+        {
+          "src": "D:/Projects/EU4 Mod/playtest/TUR_Neon/node3_1500_subjects.png",
+          "title": "1500 年属国/行省面板",
+          "caption": "埃及行省属国状态实机核验。"
+        }
+      ],
+      "notes": [
+        {
+          "title": "1. 埃及行省机制全流程验真",
+          "body": "验证了先一战割叙利亚解锁 cb_ottoman_invasion、二战速占开罗触发 flavor_tur.242 的整套原版奥斯曼行省机制。"
+        },
+        {
+          "title": "2. 属国版图统计修正",
+          "body": "本报告中心已新增 dependency={} 块自动解析，可准确把埃及行省（EGY）的省数与发展度计入帝国总版图。"
+        }
+      ]
+    },
+    {
+      "id": "TUR_MCP_V2",
+      "short_name": "早期探路 V2 · 1485",
+      "category": "原版中文 · MCP 自动化早期验证（V2）",
+      "tag": "TUR",
+      "date_run": "2026-12-22",
+      "title": "奥斯曼（TUR）MCP 自动化实测 V2：1444 → 1485.07",
+      "summary": "早期 MCP 自动化管线跑至 1485.07（35 省、发展度 324、科技 7/6/7），沉淀了科索沃金矿设州、君堡造核与间谍伪造宣称的 1600×900 精确坐标库。",
+      "badges": [
+        { "text": "MCP 坐标标定", "cls": "blue" },
+        { "text": "截止 1485.07", "cls": "gold" }
+      ],
+      "saves": [
+        "D:/Projects/EU4 Mod/playtest/TUR_MCP_V2/stopped_1485_09_21.eu4"
+      ],
+      "screenshots": [
+        {
+          "src": "D:/Projects/EU4 Mod/playtest/TUR_MCP_V2/30_30_econ_and_ankara_1483.png",
+          "title": "1483 年财政与安卡拉战局",
+          "caption": "V2 后期财政与战区态势。"
+        },
+        {
+          "src": "D:/Projects/EU4 Mod/playtest/TUR_MCP_V2/25_25_cairo_siege_1479.png",
+          "title": "1479 年开罗围城",
+          "caption": "对马穆鲁克南下围攻开罗实拍。"
+        }
+      ],
+      "notes": [
+        {
+          "title": "1. 早期坐标库与工具链沉淀",
+          "body": "本批次确立了 1600×900 界面标签、造核、设州、伪造宣称与宏建造器坐标，成为 V3 与三键控制台实测的基础。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>奥斯曼（TUR）纯净无作弊长跑实测 V3：1444 → 1500.01.01 · EU4 实机测试报告中心</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-badge">EU4</span>
+        <span>EU4 实机测试报告中心</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-pill" href="../../index.html">总览对比</a>
+        <a class="nav-pill" href="../TUR_Console_1500/index.html">三键控制台 · 1500</a><a class="nav-pill active" href="../TUR_MCP_V3/index.html">纯手打 V3 · 1500</a><a class="nav-pill" href="../TUR_Neon/index.html">埃及行省专项 · 1500</a><a class="nav-pill" href="../TUR_MCP_V2/index.html">早期探路 V2 · 1485</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-kicker">原版中文 · 纯净无作弊实测（V3） · 归档目录 TUR_MCP_V3 · 更新于 2026-12-24</div>
+      <h1>奥斯曼（TUR）纯净无作弊长跑实测 V3：1444 → 1500.01.01</h1>
+      <p class="hero-sub">零控制台命令、零 S/L、零自动围城纯净跑完 1500.01.01。终局直辖 33 省、发展度 304、月收入 25.94 杜卡特、0 贷款、科技 8/7/8。</p>
+      <div class="badges">
+        <span class="badge ok">零控制台纯净</span><span class="badge ok">零 S/L 回档</span><span class="badge gold">0 贷款健康财政</span><span class="badge blue">科技 8/7/8</span>
+        <span class="badge ok">零自动围城（存档验真）</span>
+        <span class="badge blue">属国/行省：无属国/行省</span>
+      </div>
+    </section>
+
+    <section class="kpi-grid"><div class="kpi"><div class="kpi-label">终局日期</div><div class="kpi-val">1500.1.1</div><div class="kpi-note">标签 TUR · 政府等级 3</div></div><div class="kpi"><div class="kpi-label">总版图省数</div><div class="kpi-val">33 省</div><div class="kpi-note">直辖 33 + 属国/行省 0</div></div><div class="kpi"><div class="kpi-label">总发展度</div><div class="kpi-val">304.0</div><div class="kpi-note">直辖 304.0 + 属国 0</div></div><div class="kpi"><div class="kpi-label">预估月收入</div><div class="kpi-val">25.94 杜卡特</div><div class="kpi-note">国库 336.6 · 贷款 0</div></div><div class="kpi"><div class="kpi-label">科技等级</div><div class="kpi-val">8/7/8</div><div class="kpi-note">行政容量 250.5/700.0</div></div><div class="kpi"><div class="kpi-label">常备军力</div><div class="kpi-val">38k 陆军</div><div class="kpi-note">海军 5 艘 · 人力 0</div></div><div class="kpi"><div class="kpi-label">理念与围城</div><div class="kpi-val">2 项已启</div><div class="kpi-note">奥斯曼理念 0/7 · 行政理念 2/7</div></div><div class="kpi"><div class="kpi-label">已完成任务</div><div class="kpi-val">5 项</div><div class="kpi-note">tur_aftermath_of_varna、tur_city_of_worlds_desi…</div></div></section>
+
+    <section class="section">
+      <h2 class="section-title"><span>扩张与国力曲线（存档验真）</span></h2>
+      <div class="charts-2">
+        <div class="card"><div class="chart-wrap"><canvas id="cTerr"></canvas></div></div>
+        <div class="card"><div class="chart-wrap"><canvas id="cMil"></canvas></div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span>实机截图画廊（点击放大，支持方向键翻页）</span><span>共 4 张</span></h2>
+      <div class="gallery"><div class="shot-card" data-src="../../assets/TUR_MCP_V3/01_final_1500.webp" data-cap="V3 终局全景（1500.01.01） — 纯手打 1500 年终局：33 省、发展度 304、月收入 25.94、0 贷款。" onclick="openLB(0)"><img src="../../assets/TUR_MCP_V3/01_final_1500.webp" loading="lazy" alt="V3 终局全景（1500.01.01）" /><div class="shot-cap"><strong>V3 终局全景（1500.01.01）</strong><span>纯手打 1500 年终局：33 省、发展度 304、月收入 25.94、0 贷款。</span></div></div><div class="shot-card" data-src="../../assets/TUR_MCP_V3/02_anatolia_1478.webp" data-cap="安纳托利亚中期推进（1478） — 中期稳步消化安纳托利亚与巴尔干。" onclick="openLB(1)"><img src="../../assets/TUR_MCP_V3/02_anatolia_1478.webp" loading="lazy" alt="安纳托利亚中期推进（1478）" /><div class="shot-cap"><strong>安纳托利亚中期推进（1478）</strong><span>中期稳步消化安纳托利亚与巴尔干。</span></div></div><div class="shot-card" data-src="../../assets/TUR_MCP_V3/03_mam_peace_1495.webp" data-cap="马穆鲁克和谈节点（1495） — 后期对马穆鲁克作战与和谈界面实录。" onclick="openLB(2)"><img src="../../assets/TUR_MCP_V3/03_mam_peace_1495.webp" loading="lazy" alt="马穆鲁克和谈节点（1495）" /><div class="shot-cap"><strong>马穆鲁克和谈节点（1495）</strong><span>后期对马穆鲁克作战与和谈界面实录。</span></div></div><div class="shot-card" data-src="../../assets/TUR_MCP_V3/04_ideas_1492.webp" data-cap="科技与理念面板（1492） — 纯净档科技与理念发育实况。" onclick="openLB(3)"><img src="../../assets/TUR_MCP_V3/04_ideas_1492.webp" loading="lazy" alt="科技与理念面板（1492）" /><div class="shot-cap"><strong>科技与理念面板（1492）</strong><span>纯净档科技与理念发育实况。</span></div></div></div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span>十年里程碑存档验真表（eu4_save_parser.py）</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>游戏日期</th><th>归档文件</th><th class="num">直辖省</th><th class="num">属国/行省</th>
+              <th class="num">总省数</th><th class="num">总发展度</th><th class="num">月收入</th>
+              <th>科技</th><th>理念</th><th class="num">陆军</th><th class="num">贷款</th>
+            </tr>
+          </thead>
+          <tbody><tr><td><strong>1450.1.1</strong></td><td><code>TURV3_1450.eu4</code></td><td class="num">44</td><td class="num">0</td><td class="num"><strong>44</strong></td><td class="num">367.0</td><td class="num">24.98</td><td>3/3/4</td><td>奥斯曼理念 0/7</td><td class="num">31k</td><td class="num">0</td></tr><tr><td><strong>1460.1.1</strong></td><td><code>TURV3_1460.eu4</code></td><td class="num">48</td><td class="num">0</td><td class="num"><strong>48</strong></td><td class="num">413.0</td><td class="num">27.87</td><td>4/4/5</td><td>奥斯曼理念 0/7</td><td class="num">42k</td><td class="num">1</td></tr><tr><td><strong>1470.1.1</strong></td><td><code>TURV3_1470.eu4</code></td><td class="num">48</td><td class="num">0</td><td class="num"><strong>48</strong></td><td class="num">416.0</td><td class="num">28.66</td><td>5/5/6</td><td>奥斯曼理念 0/7 · 行政理念 1/7</td><td class="num">39k</td><td class="num">2</td></tr><tr><td><strong>1480.1.1</strong></td><td><code>TURV3_1480.eu4</code></td><td class="num">43</td><td class="num">0</td><td class="num"><strong>43</strong></td><td class="num">389.0</td><td class="num">23.69</td><td>5/6/7</td><td>奥斯曼理念 0/7 · 行政理念 2/7</td><td class="num">39k</td><td class="num">2</td></tr><tr><td><strong>1490.1.1</strong></td><td><code>TURV3_1490.eu4</code></td><td class="num">43</td><td class="num">0</td><td class="num"><strong>43</strong></td><td class="num">405.0</td><td class="num">27.98</td><td>7/7/7</td><td>奥斯曼理念 0/7 · 行政理念 2/7</td><td class="num">47k</td><td class="num">0</td></tr><tr><td><strong>1500.1.1</strong></td><td><code>TURV3_1500.eu4</code></td><td class="num">33</td><td class="num">0</td><td class="num"><strong>33</strong></td><td class="num">304.0</td><td class="num">25.94</td><td>8/7/8</td><td>奥斯曼理念 0/7 · 行政理念 2/7</td><td class="num">38k</td><td class="num">0</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span>战局复盘与工程观察</span></h2>
+      <div class="notes-grid"><div class="note-item"><h4>1. 财政极稳但扩张偏保守</h4><p>V3 全程维持 0 贷款与 25.94 杜卡特健康月收入，但因海军散落各港未能合编以及陆军保守拉扯，终局停留在 33 省，促成了后续 eu4-play-mcp v1.2 舰队/军团一键集结合编原语的研发。</p></div><div class="note-item"><h4>2. 关键基线价值</h4><p>作为 100% 纯净无控制台的 56 年完整跑通基准线，为三键控制台极限测试提供了清晰的对照锚点。</p></div></div>
+    </section>
+
+    <footer class="footer">
+      <span>由 <code>publish_playtest_report.py</code> 自动解析存档并构建发布</span>
+      <span>最近同步：2026-12-26 07:37</span>
+    </footer>
+  </main>
+
+  <div id="lightbox" class="lightbox" onclick="if(event.target===this) closeLB()">
+  <button class="lightbox-close" onclick="closeLB()">关闭 (Esc)</button>
+  <button class="lightbox-nav lightbox-prev" onclick="stepLB(-1)">&#10094;</button>
+  <img id="lb-img" src="" alt="" />
+  <div id="lb-cap" class="lightbox-cap"></div>
+  <button class="lightbox-nav lightbox-next" onclick="stepLB(1)">&#10095;</button>
+</div>
+<script>
+const LB_ITEMS = Array.from(document.querySelectorAll('.shot-card')).map(el => ({
+  src: el.dataset.src,
+  cap: el.dataset.cap
+}));
+let lbIdx = 0;
+function openLB(idx) {
+  if (!LB_ITEMS.length) return;
+  lbIdx = (idx + LB_ITEMS.length) % LB_ITEMS.length;
+  document.getElementById('lb-img').src = LB_ITEMS[lbIdx].src;
+  document.getElementById('lb-cap').textContent = LB_ITEMS[lbIdx].cap;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLB() { document.getElementById('lightbox').classList.remove('open'); }
+function stepLB(d) { openLB(lbIdx + d); }
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLB();
+  if (e.key === 'ArrowLeft') stepLB(-1);
+  if (e.key === 'ArrowRight') stepLB(1);
+});
+</script>
+  <script>
+    const gridColor = 'rgba(255,255,255,0.08)';
+    const tickColor = '#93a3bc';
+    new Chart(document.getElementById('cTerr'), {
+      type: 'line',
+      data: {
+        labels: ["1450.1.1", "1460.1.1", "1470.1.1", "1480.1.1", "1490.1.1", "1500.1.1"],
+        datasets: [
+          { label: '总省数（含属国/行省）', data: [44, 48, 48, 43, 43, 33], borderColor: '#e0b84c', backgroundColor: 'rgba(224,184,76,0.16)', tension: 0.25, fill: true, yAxisID: 'y' },
+          { label: '直辖省数', data: [44, 48, 48, 43, 43, 33], borderColor: '#3ddc97', borderDash: [5,4], tension: 0.25, yAxisID: 'y' },
+          { label: '总发展度', data: [367.0, 413.0, 416.0, 389.0, 405.0, 304.0], borderColor: '#5aa9ff', tension: 0.25, yAxisID: 'y1' }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#e6ecf5' } } },
+        scales: {
+          x: { ticks: { color: tickColor }, grid: { color: gridColor } },
+          y: { position: 'left', ticks: { color: '#e0b84c' }, grid: { color: gridColor }, title: { display: true, text: '省数', color: '#e0b84c' } },
+          y1: { position: 'right', ticks: { color: '#5aa9ff' }, grid: { drawOnChartArea: false }, title: { display: true, text: '发展度', color: '#5aa9ff' } }
+        }
+      }
+    });
+    new Chart(document.getElementById('cMil'), {
+      type: 'bar',
+      data: {
+        labels: ["1450.1.1", "1460.1.1", "1470.1.1", "1480.1.1", "1490.1.1", "1500.1.1"],
+        datasets: [
+          { label: '常备陆军 (k)', data: [31, 42, 39, 39, 47, 38], backgroundColor: 'rgba(179,136,255,0.55)', borderColor: '#b388ff', borderWidth: 1, yAxisID: 'y' },
+          { label: '预估月收入 (杜卡特)', data: [24.98, 27.87, 28.66, 23.69, 27.98, 25.94], type: 'line', borderColor: '#3ddc97', backgroundColor: '#3ddc97', tension: 0.25, yAxisID: 'y1' }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#e6ecf5' } } },
+        scales: {
+          x: { ticks: { color: tickColor }, grid: { color: gridColor } },
+          y: { position: 'left', ticks: { color: '#b388ff' }, grid: { color: gridColor }, title: { display: true, text: '陆军 (k)', color: '#b388ff' } },
+          y1: { position: 'right', ticks: { color: '#3ddc97' }, grid: { drawOnChartArea: false }, title: { display: true, text: '月收入', color: '#3ddc97' } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

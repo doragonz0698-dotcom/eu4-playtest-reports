@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>奥斯曼（TUR）埃及行省（flavor_tur.242）事件链实测：1444 → 1500 · EU4 实机测试报告中心</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-badge">EU4</span>
+        <span>EU4 实机测试报告中心</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-pill" href="../../index.html">总览对比</a>
+        <a class="nav-pill" href="../TUR_Console_1500/index.html">三键控制台 · 1500</a><a class="nav-pill" href="../TUR_MCP_V3/index.html">纯手打 V3 · 1500</a><a class="nav-pill active" href="../TUR_Neon/index.html">埃及行省专项 · 1500</a><a class="nav-pill" href="../TUR_MCP_V2/index.html">早期探路 V2 · 1485</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-kicker">原版中文 · 埃及行省机制验证 · 归档目录 TUR_Neon · 更新于 2026-12-18</div>
+      <h1>奥斯曼（TUR）埃及行省（flavor_tur.242）事件链实测：1444 → 1500</h1>
+      <p class="hero-sub">成功跑通奥斯曼击败马穆鲁克解锁 cb_ottoman_invasion、占领开罗触发 flavor_tur.242 一键成立埃及核心行省（EGY）全流程，并归档至 1500.01.01。</p>
+      <div class="badges">
+        <span class="badge gold">已触发埃及行省 EGY</span><span class="badge ok">flavor_tur.242 验真</span><span class="badge blue">科技 7/6/8</span>
+        <span class="badge ok">零自动围城（存档验真）</span>
+        <span class="badge blue">属国/行省：EGY(eyalet, 63省)</span>
+      </div>
+    </section>
+
+    <section class="kpi-grid"><div class="kpi"><div class="kpi-label">终局日期</div><div class="kpi-val">1500.1.1</div><div class="kpi-note">标签 TUR · 政府等级 3</div></div><div class="kpi"><div class="kpi-label">总版图省数</div><div class="kpi-val">76 省</div><div class="kpi-note">直辖 13 + 属国/行省 63</div></div><div class="kpi"><div class="kpi-label">总发展度</div><div class="kpi-val">580.0</div><div class="kpi-note">直辖 132.0 + 属国 448.0</div></div><div class="kpi"><div class="kpi-label">预估月收入</div><div class="kpi-val">2.37 杜卡特</div><div class="kpi-note">国库 25.9 · 贷款 8</div></div><div class="kpi"><div class="kpi-label">科技等级</div><div class="kpi-val">7/6/8</div><div class="kpi-note">行政容量 100.3/600.0</div></div><div class="kpi"><div class="kpi-label">常备军力</div><div class="kpi-val">9k 陆军</div><div class="kpi-note">海军 0 艘 · 人力 17,419</div></div><div class="kpi"><div class="kpi-label">理念与围城</div><div class="kpi-val">3 项已启</div><div class="kpi-note">奥斯曼理念 3/7 · 进攻理念 7/7 · 外交理念 2/7</div></div><div class="kpi"><div class="kpi-label">已完成任务</div><div class="kpi-val">5 项</div><div class="kpi-note">tur_aftermath_of_varna、tur_conquer_egypt、tur_d…</div></div></section>
+
+    <section class="section">
+      <h2 class="section-title"><span>扩张与国力曲线（存档验真）</span></h2>
+      <div class="charts-2">
+        <div class="card"><div class="chart-wrap"><canvas id="cTerr"></canvas></div></div>
+        <div class="card"><div class="chart-wrap"><canvas id="cMil"></canvas></div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span>实机截图画廊（点击放大，支持方向键翻页）</span><span>共 4 张</span></h2>
+      <div class="gallery"><div class="shot-card" data-src="../../assets/TUR_Neon/01_node2_flavor_242.webp" data-cap="flavor_tur.242 埃及核心行省事件触发实拍 — 成功占领开罗并触发奥斯曼专属埃及行省建立事件。" onclick="openLB(0)"><img src="../../assets/TUR_Neon/01_node2_flavor_242.webp" loading="lazy" alt="flavor_tur.242 埃及核心行省事件触发实拍" /><div class="shot-cap"><strong>flavor_tur.242 埃及核心行省事件触发实拍</strong><span>成功占领开罗并触发奥斯曼专属埃及行省建立事件。</span></div></div><div class="shot-card" data-src="../../assets/TUR_Neon/02_node2_egy_map.webp" data-cap="埃及行省（EGY）成立后政区图 — 一口吞并埃及全境纳入核心行省体系。" onclick="openLB(1)"><img src="../../assets/TUR_Neon/02_node2_egy_map.webp" loading="lazy" alt="埃及行省（EGY）成立后政区图" /><div class="shot-cap"><strong>埃及行省（EGY）成立后政区图</strong><span>一口吞并埃及全境纳入核心行省体系。</span></div></div><div class="shot-card" data-src="../../assets/TUR_Neon/03_node3_1500_map.webp" data-cap="1500 年终局地图 — 含埃及行省（EGY）属国版图的 1500 年终局态势。" onclick="openLB(2)"><img src="../../assets/TUR_Neon/03_node3_1500_map.webp" loading="lazy" alt="1500 年终局地图" /><div class="shot-cap"><strong>1500 年终局地图</strong><span>含埃及行省（EGY）属国版图的 1500 年终局态势。</span></div></div><div class="shot-card" data-src="../../assets/TUR_Neon/04_node3_1500_subjects.webp" data-cap="1500 年属国/行省面板 — 埃及行省属国状态实机核验。" onclick="openLB(3)"><img src="../../assets/TUR_Neon/04_node3_1500_subjects.webp" loading="lazy" alt="1500 年属国/行省面板" /><div class="shot-cap"><strong>1500 年属国/行省面板</strong><span>埃及行省属国状态实机核验。</span></div></div></div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span>十年里程碑存档验真表（eu4_save_parser.py）</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>游戏日期</th><th>归档文件</th><th class="num">直辖省</th><th class="num">属国/行省</th>
+              <th class="num">总省数</th><th class="num">总发展度</th><th class="num">月收入</th>
+              <th>科技</th><th>理念</th><th class="num">陆军</th><th class="num">贷款</th>
+            </tr>
+          </thead>
+          <tbody><tr><td><strong>1461.1.1</strong></td><td><code>neon_1461_01_01_pre_bk.eu4</code></td><td class="num">48</td><td class="num">0</td><td class="num"><strong>48</strong></td><td class="num">431.0</td><td class="num">11.6</td><td>5/4/5</td><td>奥斯曼理念 1/7 · 进攻理念 3/7</td><td class="num">39k</td><td class="num">17</td></tr><tr><td><strong>1468.7.1</strong></td><td><code>neon_1468_07_01_cairo_siege.eu4</code></td><td class="num">47</td><td class="num">0</td><td class="num"><strong>47</strong></td><td class="num">412.0</td><td class="num">6.62</td><td>6/5/5</td><td>奥斯曼理念 2/7 · 进攻理念 6/7</td><td class="num">61k</td><td class="num">8</td></tr><tr><td><strong>1475.7.1</strong></td><td><code>node2_egy_eyalet.eu4</code></td><td class="num">42</td><td class="num">63 (EGY)</td><td class="num"><strong>105</strong></td><td class="num">813.0</td><td class="num">3.31</td><td>6/5/5</td><td>奥斯曼理念 2/7 · 进攻理念 7/7</td><td class="num">26k</td><td class="num">1</td></tr><tr><td><strong>1500.1.1</strong></td><td><code>node3_1500_final.eu4</code></td><td class="num">13</td><td class="num">63 (EGY)</td><td class="num"><strong>76</strong></td><td class="num">580.0</td><td class="num">2.37</td><td>7/6/8</td><td>奥斯曼理念 3/7 · 进攻理念 7/7 · 外交理念 2/7</td><td class="num">9k</td><td class="num">8</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span>战局复盘与工程观察</span></h2>
+      <div class="notes-grid"><div class="note-item"><h4>1. 埃及行省机制全流程验真</h4><p>验证了先一战割叙利亚解锁 cb_ottoman_invasion、二战速占开罗触发 flavor_tur.242 的整套原版奥斯曼行省机制。</p></div><div class="note-item"><h4>2. 属国版图统计修正</h4><p>本报告中心已新增 dependency={} 块自动解析，可准确把埃及行省（EGY）的省数与发展度计入帝国总版图。</p></div></div>
+    </section>
+
+    <footer class="footer">
+      <span>由 <code>publish_playtest_report.py</code> 自动解析存档并构建发布</span>
+      <span>最近同步：2026-12-26 07:37</span>
+    </footer>
+  </main>
+
+  <div id="lightbox" class="lightbox" onclick="if(event.target===this) closeLB()">
+  <button class="lightbox-close" onclick="closeLB()">关闭 (Esc)</button>
+  <button class="lightbox-nav lightbox-prev" onclick="stepLB(-1)">&#10094;</button>
+  <img id="lb-img" src="" alt="" />
+  <div id="lb-cap" class="lightbox-cap"></div>
+  <button class="lightbox-nav lightbox-next" onclick="stepLB(1)">&#10095;</button>
+</div>
+<script>
+const LB_ITEMS = Array.from(document.querySelectorAll('.shot-card')).map(el => ({
+  src: el.dataset.src,
+  cap: el.dataset.cap
+}));
+let lbIdx = 0;
+function openLB(idx) {
+  if (!LB_ITEMS.length) return;
+  lbIdx = (idx + LB_ITEMS.length) % LB_ITEMS.length;
+  document.getElementById('lb-img').src = LB_ITEMS[lbIdx].src;
+  document.getElementById('lb-cap').textContent = LB_ITEMS[lbIdx].cap;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLB() { document.getElementById('lightbox').classList.remove('open'); }
+function stepLB(d) { openLB(lbIdx + d); }
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLB();
+  if (e.key === 'ArrowLeft') stepLB(-1);
+  if (e.key === 'ArrowRight') stepLB(1);
+});
+</script>
+  <script>
+    const gridColor = 'rgba(255,255,255,0.08)';
+    const tickColor = '#93a3bc';
+    new Chart(document.getElementById('cTerr'), {
+      type: 'line',
+      data: {
+        labels: ["1461.1.1", "1468.7.1", "1475.7.1", "1500.1.1"],
+        datasets: [
+          { label: '总省数（含属国/行省）', data: [48, 47, 105, 76], borderColor: '#e0b84c', backgroundColor: 'rgba(224,184,76,0.16)', tension: 0.25, fill: true, yAxisID: 'y' },
+          { label: '直辖省数', data: [48, 47, 42, 13], borderColor: '#3ddc97', borderDash: [5,4], tension: 0.25, yAxisID: 'y' },
+          { label: '总发展度', data: [431.0, 412.0, 813.0, 580.0], borderColor: '#5aa9ff', tension: 0.25, yAxisID: 'y1' }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#e6ecf5' } } },
+        scales: {
+          x: { ticks: { color: tickColor }, grid: { color: gridColor } },
+          y: { position: 'left', ticks: { color: '#e0b84c' }, grid: { color: gridColor }, title: { display: true, text: '省数', color: '#e0b84c' } },
+          y1: { position: 'right', ticks: { color: '#5aa9ff' }, grid: { drawOnChartArea: false }, title: { display: true, text: '发展度', color: '#5aa9ff' } }
+        }
+      }
+    });
+    new Chart(document.getElementById('cMil'), {
+      type: 'bar',
+      data: {
+        labels: ["1461.1.1", "1468.7.1", "1475.7.1", "1500.1.1"],
+        datasets: [
+          { label: '常备陆军 (k)', data: [39, 61, 26, 9], backgroundColor: 'rgba(179,136,255,0.55)', borderColor: '#b388ff', borderWidth: 1, yAxisID: 'y' },
+          { label: '预估月收入 (杜卡特)', data: [11.6, 6.62, 3.31, 2.37], type: 'line', borderColor: '#3ddc97', backgroundColor: '#3ddc97', tension: 0.25, yAxisID: 'y1' }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#e6ecf5' } } },
+        scales: {
+          x: { ticks: { color: tickColor }, grid: { color: gridColor } },
+          y: { position: 'left', ticks: { color: '#b388ff' }, grid: { color: gridColor }, title: { display: true, text: '陆军 (k)', color: '#b388ff' } },
+          y1: { position: 'right', ticks: { color: '#3ddc97' }, grid: { drawOnChartArea: false }, title: { display: true, text: '月收入', color: '#3ddc97' } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
