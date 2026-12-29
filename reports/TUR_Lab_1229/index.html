@@ -1,0 +1,462 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>奥斯曼新系统实测 · 1445 年 2 月 6 日 · EU4 实机测试报告中心</title><link rel="stylesheet" href="../../assets/style.css">
+<style>.shot-card img{object-fit:contain} .card{margin-bottom:1rem} .card h3{margin:0;color:var(--gold-soft)} .shot-card:hover{text-decoration:none} .hero-sub{color:#c0ccde} .gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script></head>
+<body><header class="topbar"><div class="topbar-inner"><a class="brand" href="../../"><span class="brand-badge">EU4</span>实机测试报告中心</a><a href="../TUR_Limited_1228/">查看上次限额战役</a></div></header>
+<main class="container"><section class="hero"><div class="hero-kicker">战役进行中 · 1444.11.11 至 1500.1.1 · 中文原版 · 独立试玩评价报告</div><h1>奥斯曼新系统实测 · 1445 年 2 月 6 日</h1><p class="hero-sub">围攻君士坦丁堡和雅典。首都城外歼敌八千，炮击后已下令强攻，战分 24%。直辖 41 省、320 发展度，零贷款。 还可补给 28,500 金、250,000 人力、行政外交军事各 2,250 点。</p>
+<div class="badges"><span class="badge gold">仅限三项资源命令</span><span class="badge ok">不读档重打</span><span class="badge blue">手动围城</span><span class="badge ok">五大评价板块 + 高亮/批注/引用</span></div></section>
+<section class="kpi-grid"><div class="kpi"><div class="kpi-label">存档日期</div><div class="kpi-val">1445.2.6</div></div><div class="kpi"><div class="kpi-label">直辖省份</div><div class="kpi-val">41</div></div><div class="kpi"><div class="kpi-label">发展度</div><div class="kpi-val">320.0</div></div><div class="kpi"><div class="kpi-label">陆军人数</div><div class="kpi-val">32,333</div></div><div class="kpi"><div class="kpi-label">科技</div><div class="kpi-val">4/4/4</div></div><div class="kpi"><div class="kpi-label">已完成任务</div><div class="kpi-val">2</div></div></section>
+<section id="ao-history" aria-label="战线回放">
+<style>
+#ao-history{--gold:#f4cc84;--muted:#adc0ce;color:#f4eee0;background:#101e2a;border:1px solid #314350;border-radius:18px;padding:clamp(12px,2vw,28px);margin:22px 0;font:15px/1.65 system-ui}
+#ao-history header,#ao-history .bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+#ao-history h2{margin:0 auto 0 0;font-size:26px;letter-spacing:.08em}
+#ao-history button,#ao-history select{font:inherit;color:#f4eee0;border:1px solid #546271;background:#1c3040;border-radius:8px;padding:6px 14px;cursor:pointer}
+#ao-history button:hover{border-color:var(--gold)}
+#ao-history b,#ao-history a{color:var(--gold)}
+#ao-history p{color:var(--muted);margin:10px 0}
+#ao-history .board{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:22px;margin:18px 0}
+#ao-history canvas{width:100%;border-radius:10px;display:block;cursor:crosshair;background:#0a151f;max-height:68vh;object-fit:contain}
+#ao-history .geo{align-self:center;min-width:0}
+#ao-history .kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 0;border-block:1px solid #394955}
+#ao-history .kpi b{display:block;font:600 24px/1.25 system-ui}
+#ao-history input{flex:1;min-width:120px;accent-color:#58ceb7}
+#ao-history small{font-size:13px;color:var(--muted)}
+#ao-history output{display:block;margin-top:6px;color:#d5e6ed;min-height:26px}
+@media(max-width:740px){#ao-history .board{grid-template-columns:1fr}#ao-history canvas{max-height:none}}
+</style>
+<header><h2>战线回放</h2><select aria-label="切换战役"></select><a class="source">查看本局战报 ↗</a></header>
+<p>拖动时间轴，或点选地图查看省份。切换战役时优先保留相同日期，缺档时显示此前最近的存档。</p>
+<div class="board"><div class="geo"><canvas width="800" height="500" aria-label="按实机存档着色的战役地图"></canvas>
+<div class="bar"><span style="color:#53d3b7">● 直辖</span><span style="color:#90a9ff">● 属国</span><span style="color:#ffc16b">● 占领外省</span><span style="color:#ff7d84">● 本土失守</span></div>
+<output>点击省份查询控制记录</output></div>
+<div><small class="seq"></small><h2 class="date"></h2><div class="kpi"></div>
+<p class="delta"></p><b>控制权变动</b><p class="changes"></p><small>省份颜色取自当日存档。变动来自 PDX Tools 对历史条目的重建，可能包括交还控制权，不能直接算作攻城胜场。</small></div></div>
+<div class="bar"><button class="play">播放</button><button class="prev" aria-label="上一档">‹</button><input type="range" min="0" aria-label="存档序号"><button class="next" aria-label="下一档">›</button><button class="end">末档</button></div>
+<p class="timing"></p><small>每帧对应一份真实存档，播放间隔固定。战役时长和投入时间需分开看。解析使用 EU4Save 与 PDX Tools，底图使用本局省界。</small>
+<script>
+(()=>{
+const runs=[{"key":"TUR_Lab_1229","frames":[{"date":"1444.11.11","tag":"TUR","cities":41,"dev":320.0,"subject_dev":-0.0,"missions":0,"manpower":7592,"loans_count":0,"provinces":[[143,1],[144,1],[147,1],[148,1],[149,1],[150,1],[159,1],[316,1],[317,1],[318,1],[319,1],[322,1],[326,1],[329,1],[1765,1],[1846,1],[1848,1],[1853,1],[2296,1],[2297,1],[2298,1],[2299,1],[2300,1],[2304,1],[2746,1],[2750,1],[3001,1],[4308,1],[4309,1],[4311,1],[4312,1],[4313,1],[4314,1],[4315,1],[4702,1],[4703,1],[4704,1],[4705,1],[4706,1],[4779,1],[4780,1]]},{"date":"1445.1.1","tag":"TUR","cities":41,"dev":320.0,"subject_dev":-0.0,"missions":2,"manpower":57592,"loans_count":0,"provinces":[[143,1],[144,1],[147,1],[148,1],[149,1],[150,1],[159,1],[316,1],[317,1],[318,1],[319,1],[322,1],[326,1],[329,1],[1765,1],[1846,1],[1848,1],[1853,1],[2296,1],[2297,1],[2298,1],[2299,1],[2300,1],[2304,1],[2746,1],[2750,1],[3001,1],[4308,1],[4309,1],[4311,1],[4312,1],[4313,1],[4314,1],[4315,1],[4702,1],[4703,1],[4704,1],[4705,1],[4706,1],[4779,1],[4780,1]]},{"date":"1445.2.6","tag":"TUR","cities":41,"dev":320.0,"subject_dev":-0.0,"missions":2,"manpower":56782,"loans_count":0,"provinces":[[143,1],[144,1],[147,1],[148,1],[149,1],[150,1],[159,1],[316,1],[317,1],[318,1],[319,1],[322,1],[326,1],[329,1],[1765,1],[1846,1],[1848,1],[1853,1],[2296,1],[2297,1],[2298,1],[2299,1],[2300,1],[2304,1],[2746,1],[2750,1],[3001,1],[4308,1],[4309,1],[4311,1],[4312,1],[4313,1],[4314,1],[4315,1],[4702,1],[4703,1],[4704,1],[4705,1],[4706,1],[4779,1],[4780,1]]}],"names":{"143":"发罗拉","144":"伊庇鲁斯","147":"色萨利","148":"马其顿","149":"埃迪尔内","150":"尼科波尔","159":"锡利斯特拉","316":"科贾埃利","317":"许达文迪加尔","318":"苏拉","319":"门泰谢","322":"屈塔希亚","326":"安卡拉","329":"锡瓦斯","1765":"索非亚","1846":"阿马西亚","1848":"哈米德","1853":"卡斯托里亚","2296":"卡拉西","2297":"萨鲁汗","2298":"泰凯","2299":"博卢","2300":"博佐克","2304":"贾尼克","2746":"维丁","2750":"普罗夫迪夫","3001":"斯科普里","4308":"代尼兹利","4309":"艾登","4311":"卡拉希萨尔","4312":"苏丹诺努","4313":"堪基利","4314":"克尔谢希尔","4315":"托卡特","4702":"Siroz","4703":"Kostendil","4704":"Tirnovo","4705":"Gumulcine","4706":"Tolcu","4779":"Gallipoli","4780":"Ohrid"},"bitmap":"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","captures":[],"time":{"seconds":{"war":201.872,"economy":126.526,"diplomacy":35.919,"event":47.463,"advance":117.324,"tool":156.886,"handoff":60.764,"unknown":21.692},"interrupted":0}}],root=document.getElementById('ao-history'),get=s=>root.querySelector(s),
+select=get('select'),slider=get('input'),map=get('canvas'),ctx=map.getContext('2d'),play=get('.play');
+const titles={TUR_Limited_1228:'奥斯曼 · 限额局',TUR_Punctum_1226:'奥斯曼 · 三键局'};
+const colors=[[0,0,0],[83,211,183],[144,169,255],[255,193,107],[255,125,132]],labels=['其他','直辖','属国','占领外省','本土失守'];
+let run,frame,pixels,img,interval,selected,token=0;
+const number=s=>s.split('.').map(Number).reduce((a,b)=>a*100+b,0);
+runs.forEach((r,i)=>select.add(new Option(titles[r.key]||r.key,i)));
+function stop(){clearInterval(interval);interval=null;play.textContent='播放'}
+function note(){
+ const events=run.captures.filter(c=>number(c[0])<=number(frame.date)&&(!selected||c[1]===selected));
+ get('output').textContent=selected?(run.names[selected]||'省份')+' · '+selected+' · '+labels[(frame.provinces.find(p=>p[0]===selected)||[0,0])[1]]:'点击省份查询控制记录';
+ get('.changes').textContent=events.slice(-3).reverse().map(c=>c[0]+' '+(run.names[c[1]]||c[1])+' '+c[2]+' → '+c[3]).join(' ｜ ')||'截至此档无匹配记录';
+}
+function draw(i){
+ if(!pixels)return;
+ i=Math.max(0,Math.min(run.frames.length-1,i));slider.value=i;frame=run.frames[i];
+ const prev=run.frames[Math.max(0,i-1)],m=new Map(frame.provinces);
+ const table=new Uint8Array(65536);for(const [id,v] of m)table[id]=v;
+ const out=img.data;
+ for(let k=0;k<out.length;k+=4){
+  const id=pixels[k]+256*pixels[k+1],v=table[id],land=pixels[k+2];
+  const rgb=v?colors[v]:(land?[50,67,77]:[13,32,47]),light=land===1?.65:1;
+  for(let j=0;j<3;j++)out[k+j]=selected&&id===selected?250:rgb[j]*light;
+  out[k+3]=255;
+ }
+ ctx.putImageData(img,0,0);
+ get('.date').textContent=frame.date;
+ get('.seq').textContent=frame.tag+'  /  存档 '+(i+1)+' of '+run.frames.length;
+ const box=get('.kpi');box.replaceChildren();
+ for(const [name,v] of [['直辖省',frame.cities],['任务',frame.missions],['直辖发展度',frame.dev],['含属国发展度',+(frame.dev+frame.subject_dev).toFixed(1)],['人力',frame.manpower.toLocaleString()],['贷款',frame.loans_count]]){
+ const cell=document.createElement('div'),value=document.createElement('b');value.textContent=v;cell.append(name,value);box.append(cell)}
+ get('.delta').textContent=i?'较前档直辖省变化 '+(frame.cities-prev.cities)+'，任务新增 '+(frame.missions-prev.missions)+'。':'首份可核对的存档';
+ note();
+}
+function load(){
+ stop();const idx=++token,day=frame?number(frame.date):Infinity;
+ run=runs[+select.value];selected=0;pixels=null;
+ get('.source').href='https://doragonz0698-dotcom.github.io/eu4-playtest-reports/reports/'+encodeURIComponent(run.key)+'/';
+ slider.max=run.frames.length-1;
+ const names={war:'军事',economy:'内政',diplomacy:'外交',event:'事件',advance:'走日',tool:'工具',handoff:'交接',unknown:'未分类'};
+ get('.timing').textContent=run.time?'操作计时 · '+Object.entries(run.time.seconds).map(([k,v])=>names[k]+' '+v+' 秒').join(' / ')+'，中断 '+run.time.interrupted+' 段':'历史档仅有截图间隔估算，未计入操作计时。';
+ const src=new Image();
+ src.onload=()=>{if(token!==idx)return;map.width=src.width;map.height=src.height;ctx.drawImage(src,0,0);
+ pixels=ctx.getImageData(0,0,src.width,src.height).data;img=ctx.createImageData(src.width,src.height);
+ draw(run.frames.findLastIndex(f=>number(f.date)<=day))};
+ src.src='data:image/png;base64,'+run.bitmap;
+}
+select.onchange=load;
+map.onclick=e=>{if(!pixels)return;const box=map.getBoundingClientRect(),scale=Math.min(box.width/map.width,box.height/map.height),
+ x=Math.floor((e.clientX-box.left-(box.width-map.width*scale)/2)/scale),y=Math.floor((e.clientY-box.top-(box.height-map.height*scale)/2)/scale);
+ if(x<0||y<0||x>=map.width||y>=map.height)return;
+ const k=4*(y*map.width+x);selected=pixels[k]+256*pixels[k+1];draw(+slider.value)};
+slider.oninput=()=>{stop();draw(+slider.value)};
+get('.prev').onclick=()=>{stop();draw(+slider.value-1)};
+get('.next').onclick=()=>{stop();draw(+slider.value+1)};
+get('.end').onclick=()=>{stop();draw(+slider.max)};
+play.onclick=()=>{if(interval)return stop();if(slider.value===slider.max)draw(0);play.textContent='暂停';
+ interval=setInterval(()=>{draw(+slider.value+1);if(slider.value===slider.max)stop()},430)};
+load();
+})();
+</script></section>
+
+<nav class="toc-bar" aria-label="报告导览"><span class="toc-label">报告导览</span><a class="toc-link" href="#sec-eval">① 玩家体感与节奏总评</a><a class="toc-link" href="#sec-time">② 时间投入占比</a><a class="toc-link" href="#sec-events">③ 事件三分类审计</a><a class="toc-link" href="#sec-console">④ 控制台台账与分段对照</a><a class="toc-link" href="#sec-citations">⑤ 证据引用 (28)</a><a class="toc-link" href="#sec-chronicle">⑥ 战役纪事</a><a class="toc-link" href="#sec-saves">⑦ 存档核验</a><a class="toc-link" href="#sec-gallery">⑧ 实机图集 (24)</a></nav>
+    <section class="section" id="sec-eval">
+      <h2 class="section-title"><span>① 独立试玩员「玩家体感与游戏节奏评价」总评</span><span>中文原版 1.37.5 · 第 1 棒</span></h2>
+      <div class="hl-legend"><strong>阅读高亮图例：</strong><span><mark class="hl-peak">节奏爽点 / 正向高光</mark></span><span><mark class="hl-friction">卡点 / 坐牢 / 空窗期</mark></span><span><mark class="hl-console">控制台资源干预</mark></span><span><mark class="hl-alert">异常 / 风险 / 纠偏</mark></span><span><span class="cite">[1]</span> 点击直达证据溯源</span></div>
+      <div class="verdict-banner">
+        <div class="badges"><span class="badge ok">歼灭八千人</span><span class="badge warn">正在强攻</span><span class="badge blue">五笔事件回执</span></div>
+        <h3>赢了城外的仗，城里还有一千人</h3>
+        <p>开局最让我有成就感的是两条线在城下碰到了一起。先聘用二级军事顾问，领到四团炮兵。接着我又答应了乌尔班的报价。<a class="cite" href="#cite-C8" title="[8] 军事顾问的选择">[8]</a><a class="cite" href="#cite-C9" title="[9] 乌尔班大炮">[9]</a><a class="cite" href="#cite-C12" title="[12] 乌尔班开价">[12]</a> 第二年二月，他的大炮削弱了城防，但我还是得自己下令轰开缺口。<a class="cite" href="#cite-C23" title="[23] 君士坦丁堡的城墙">[23]</a><a class="cite" href="#cite-C25" title="[25] 炮击前">[25]</a><a class="cite" href="#cite-C26" title="[26] 炮击打开缺口">[26]</a> <mark class="hl-peak">主力从接战到强攻，账面上每笔开销都能找到去处</mark>。 <a class="cite" href="#cite-C2" title="[2] 补给前首日存档 (1444.11.11)">[2]</a><a class="cite" href="#cite-C6" title="[6] powerpoints 750 回执 (1444.11.11)">[6]</a><a class="cite" href="#cite-C20" title="[20] 君士坦丁堡野战 (1445.1.31)">[20]</a><a class="cite" href="#cite-C27" title="[27] 发起强攻 (1445.2.6)">[27]</a></p>
+        <aside class="anno-box anno-peak"><span class="anno-label">总评批注</span>首日补给足够直接升科技和招顾问。打赢这一仗不能说明自然开局也能做到相同速度。</aside>
+      </div>
+      <div class="eval-grid"><article class="eval-card kind-peak"><div class="eval-head"><div><h4>瓦尔纳之后</h4><div class="eval-sub">1444.11.11 – 1445.2.6</div></div><span class="badge ok">首战衔接紧凑</span></div><p class="eval-body">我先把两个军团分别交给将领。瓦尔纳事件一到就能领宣称，元旦核实对方只有雅典助阵，随即分兵。<a class="cite" href="#cite-C15" title="[15] 瓦尔纳大捷">[15]</a><a class="cite" href="#cite-C14" title="[14] 瓦尔纳的余波">[14]</a><a class="cite" href="#cite-C16" title="[16] 元旦宣战前">[16]</a><a class="cite" href="#cite-C17" title="[17] 核实宣战理由">[17]</a><a class="cite" href="#cite-C19" title="[19] 南线的任务">[19]</a> <a class="cite" href="#cite-C17" title="[17] 核实宣战理由 (1445.1.1)">[17]</a><a class="cite" href="#cite-C18" title="[18] 向首都进军 (1445.1.1)">[18]</a><a class="cite" href="#cite-C19" title="[19] 南线的任务 (1445.1.1)">[19]</a></p><aside class="anno-box anno-peak"><span class="anno-label">节奏批注</span>南线敢单独调走一万四千人，关键在于没有第三国从北面出兵。</aside></article></div>
+      <div class="eval-grid"><article class="eval-card kind-steady"><div class="eval-head"><h4>事件与取舍</h4><span class="badge blue">需要分清选择和提示</span></div><p class="eval-body">本地商人的要求给了我两种选择，我宁愿暂时得罪邻国来稳住自己的省份。<a class="cite" href="#cite-C11" title="[11] 保护本地商人">[11]</a> 相比之下，城墙与内部权力结构都只有一个按钮。这两次弹窗让我注意到城防和腐化，却没有带来两次策略抉择。<a class="cite" href="#cite-C23" title="[23] 君士坦丁堡的城墙">[23]</a><a class="cite" href="#cite-C24" title="[24] 内部权力结构">[24]</a> <a class="cite" href="#cite-C11" title="[11] 保护本地商人 (1444.11.14)">[11]</a><a class="cite" href="#cite-C13" title="[13] 选项日志 (1444.11.11 – 1445.2.6)">[13]</a><a class="cite" href="#cite-C15" title="[15] 瓦尔纳大捷 (1444.11.14)">[15]</a><a class="cite" href="#cite-C23" title="[23] 君士坦丁堡的城墙 (1445.2.2)">[23]</a><a class="cite" href="#cite-C24" title="[24] 内部权力结构 (1445.2.2)">[24]</a></p><aside class="anno-box anno-steady"><span class="anno-label">平衡性批注</span>五条事件回执中有三条是单选确认。统计频率时要同时看选项内容。</aside></article></div>
+    </section>
+    <section class="section" id="sec-time">
+      <h2 class="section-title"><span>② 时间投入占比量化评估（空闲等待 vs 打仗操控 vs 经济内政）</span><span>分阶段拆解</span></h2>
+      <div class="meta-callout"><strong>统计口径说明：</strong>第 1 棒按实机活动计时。走日 117.3 秒计入等待，包含自动结算、进档检查与暂停确认。军事 201.9 秒。内政包括经济 126.5 秒、外交 35.9 秒、事件 47.5 秒。排除工具 156.9 秒、交接 60.8 秒、未分类 21.7 秒。按当前操作计时，事件关闭后自行走日可能与操作重叠。</div>
+      <div class="card"><div class="chart-wrap"><canvas id="cTimeAlloc"></canvas></div></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>阶段 / 年份区间</th>
+              <th class="num">空闲等待</th>
+              <th class="num">打仗操控部队</th>
+              <th class="num">发展经济/内政</th>
+              <th>占比分布</th>
+              <th>节奏体感与卡点批注</th>
+            </tr>
+          </thead>
+          <tbody><tr><td><strong>从备战到强攻</strong><br><span class="eval-sub">1444.11.11 – 1445.2.6</span></td><td class="num"><mark class="hl-friction">22.2%</mark></td><td class="num"><mark class="hl-alert">38.2%</mark></td><td class="num"><mark class="hl-peak">39.6%</mark></td><td><div class="alloc-bar" title="空闲 22.2% / 打仗 38.2% / 内政 39.6%"><div class="alloc-idle" style="width:22.2%"></div><div class="alloc-war" style="width:38.2%"></div><div class="alloc-econ" style="width:39.6%"></div></div></td><td class="td-wrap">手动编军与核实战报用时较长。<br><span class="eval-sub">批注：等待只反映步进工具运行时间，不能直接折算玩家无事可做的时间。</span> <a class="cite" href="#cite-C10" title="[10] 造船要等多久 (1444.11.11)">[10]</a><a class="cite" href="#cite-C17" title="[17] 核实宣战理由 (1445.1.1)">[17]</a><a class="cite" href="#cite-C27" title="[27] 发起强攻 (1445.2.6)">[27]</a></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section" id="sec-events">
+      <h2 class="section-title"><span>③ 事件频率与文本量三分类审计</span><span>General · Mod 全局 · 国家专属</span></h2>
+      <div class="meta-callout"><strong>事件审计口径（1444.11.11 – 1445.2.6）：</strong><mark class="hl-peak">5 次已记录选择，共 786 个正文字符</mark>。以游戏日志的选项记录为准，步进不发送定时回车。日志按选项回执统计，不能视为全部弹窗。按 0.24 游戏年除以次数折算间隔，无法据此确定每次弹窗的时刻。按中文正文模板计数，含标点，去掉颜色、空白和动态变量，排除标题、选项及悬停说明。各国剧情、奥斯曼腐化事件、后宫继承与耶尼切里阶层归专属或特殊，其余共享事件归通用。可展开逐条核查。<a class="cite" href="#cite-C13" title="[13] 选项日志">[13]</a></div>
+      <div class="card"><div class="chart-wrap"><canvas id="cEventAudit"></canvas></div></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>事件分类</th>
+              <th class="num">观测次数</th>
+              <th>弹出频率 / 平均间隔</th>
+              <th class="num">平均文本量（字）</th>
+              <th class="num">累计文本量（字）</th>
+              <th>代表事件与批注</th>
+            </tr>
+          </thead>
+          <tbody><tr><td><strong>General 原版通用事件</strong><br><code>general</code></td><td class="num"><strong>1</strong></td><td>约 2.9 个月一次</td><td class="num">97.0</td><td class="num">97</td><td class="td-wrap">[trade_province.GetCapitalName]的暴利<br><span class="eval-sub">批注：商人间的争端牵涉外交代价。</span> <a class="cite" href="#cite-C13" title="[13] 选项日志 (1444.11.11 – 1445.2.6)">[13]</a></td></tr><tr><td><strong>Mod 全局事件</strong><br><code>mod_global</code></td><td class="num"><strong>0</strong></td><td>N/A</td><td class="num">0</td><td class="num">0</td><td class="td-wrap">暂无记录<br><span class="eval-sub">批注：仅加载中文补丁，玩法模组事件为零。</span> <a class="cite" href="#cite-C13" title="[13] 选项日志 (1444.11.11 – 1445.2.6)">[13]</a></td></tr><tr><td><strong>国家专属与特殊事件</strong><br><code>country_special</code></td><td class="num"><strong>4</strong></td><td>约 0.7 个月一次</td><td class="num">172.2</td><td class="num">689</td><td class="td-wrap">大破瓦尔纳十字军、攻城技师乌尔班、君士坦丁堡的城墙、内部权力结构<br><span class="eval-sub">批注：瓦尔纳和乌尔班的故事接得很紧。样本还短，频率不能外推。</span> <a class="cite" href="#cite-C13" title="[13] 选项日志 (1444.11.11 – 1445.2.6)">[13]</a></td></tr></tbody>
+        </table>
+      </div>
+      <details class="card" id="event-source" style="margin-top:16px;"><summary style="cursor:pointer;color:var(--gold-soft);font-weight:700;">逐条核对 5 次事件选择与中文文本来源（展开明细）</summary><p style="color:var(--muted);font-size:0.84rem;margin:10px 0 12px;">行号取自本局 game.log，选项从 0 编号；省略号代表随游戏动态变化的名称；未公开原始日志或本地路径。</p><div class="table-wrap"><table><thead><tr><th>日志行</th><th>类别</th><th>事件</th><th>事件编号</th><th>选项</th><th>字数</th><th>脚本行</th><th>中文正文行</th></tr></thead><tbody><tr id="log-96"><td>96</td><td>通用</td><td>…的暴利</td><td>trade_policy_events.7</td><td>0</td><td>97</td><td>TradePolicyEvents.txt L516</td><td>cradle_of_civilization_l_english.yml L479</td></tr><tr id="log-97"><td>97</td><td>专属 / 特殊</td><td>大破瓦尔纳十字军</td><td>flavor_tur.203</td><td>0</td><td>331</td><td>FlavorTUR.txt L2758</td><td>domination_l_english.yml L2667</td></tr><tr id="log-98"><td>98</td><td>专属 / 特殊</td><td>攻城技师乌尔班</td><td>flavor_tur.204</td><td>0</td><td>148</td><td>FlavorTUR.txt L2787</td><td>domination_l_english.yml L2670</td></tr><tr id="log-103"><td>103</td><td>专属 / 特殊</td><td>君士坦丁堡的城墙</td><td>MEE_Byzantine_Events.44</td><td>0</td><td>56</td><td>flavorBYZ.txt L2902</td><td>king_of_kings_l_english.yml L668</td></tr><tr id="log-104"><td>104</td><td>专属 / 特殊</td><td>内部权力结构</td><td>flavor_tur.206</td><td>0</td><td>154</td><td>FlavorTUR.txt L2861</td><td>domination_l_english.yml L2678</td></tr></tbody></table></div></details><script>(function(){function openEv(){var h=location.hash||'';if(h==='#event-source'||h.indexOf('#log-')===0){var el=document.getElementById('event-source');if(el)el.open=true;}}window.addEventListener('hashchange',openEv);openEv();})();</script>
+    </section>
+    <section class="section" id="sec-console">
+      <h2 class="section-title"><span>④ 控制台使用独立台账 + 自然年份／控制台年份分段对照</span><span>共 3 条命令</span></h2>
+      <div class="meta-callout"><strong>控制台规则与审计说明：</strong>整局上限为 30,000 金、300,000 人力、行政外交军事各 3,000 点。按输入面值计，溢出不返还。人力以千人为单位，点数命令同步消耗三项额度。<mark class="hl-console">首日补给以后，即使没有追加，余额也仍受补给影响</mark>。</div>
+      <div class="table-wrap" style="margin-bottom:18px;">
+        <table>
+          <thead>
+            <tr>
+              <th class="num">序号</th>
+              <th>游戏日期</th>
+              <th>命令与数值</th>
+              <th>使用原因</th>
+              <th>前后变化与试玩员批注</th>
+            </tr>
+          </thead>
+          <tbody><tr id="console-1"><td class="num">#1</td><td><strong>1444.11.11</strong></td><td><span class="cmd-pill">cash 1500</span></td><td class="td-wrap">开局扩舰和顾问开支</td><td class="td-wrap">国库由 63 金升至 1,563 金，显示取整。 <a class="cite" href="#cite-C4" title="[4] cash 1500 回执 (1444.11.11)">[4]</a></td></tr><tr id="console-2"><td class="num">#2</td><td><strong>1444.11.11</strong></td><td><span class="cmd-pill">manpower 50</span></td><td class="td-wrap">首战围城强攻与补员</td><td class="td-wrap">人力由 7,592 升至 57,592。 <a class="cite" href="#cite-C5" title="[5] manpower 50 回执 (1444.11.11)">[5]</a></td></tr><tr id="console-3"><td class="num">#3</td><td><strong>1444.11.11</strong></td><td><span class="cmd-pill">powerpoints 750</span></td><td class="td-wrap">科技四级与炮击储备</td><td class="td-wrap">三项由 112、84、154 升至 862、834、904，无溢出。 <a class="cite" href="#cite-C6" title="[6] powerpoints 750 回执 (1444.11.11)">[6]</a></td></tr></tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>时间段</th>
+              <th>运行模式</th>
+              <th class="num">控制台次数</th>
+              <th>省数变化</th>
+              <th>发展度变化</th>
+              <th>自然 vs 补给期发育对照与批注</th>
+            </tr>
+          </thead>
+          <tbody><tr><td><strong>1444.11.11</strong></td><td><span class="badge seg-console">含控制台补给</span></td><td class="num">3</td><td>41 → 41</td><td>320 → 320</td><td class="td-wrap">三科到四级，配将、造舰、领炮。<br><span class="eval-sub">批注：首日先存档，再补给。</span> <a class="cite" href="#cite-C2" title="[2] 补给前首日存档 (1444.11.11)">[2]</a><a class="cite" href="#cite-C4" title="[4] cash 1500 回执 (1444.11.11)">[4]</a><a class="cite" href="#cite-C5" title="[5] manpower 50 回执 (1444.11.11)">[5]</a><a class="cite" href="#cite-C6" title="[6] powerpoints 750 回执 (1444.11.11)">[6]</a><a class="cite" href="#cite-C7" title="[7] 三科升至四级 (1444.11.11)">[7]</a></td></tr><tr><td><strong>1444.11.12 – 1445.2.6</strong></td><td><span class="badge seg-natural">期间无追加命令</span></td><td class="num">0</td><td>41 → 41</td><td>320 → 320</td><td class="td-wrap">宣战，歼灭敌军八千人，开始强攻。<br><span class="eval-sub">批注：没有追加资源，尚未签和约。</span> <a class="cite" href="#cite-C17" title="[17] 核实宣战理由 (1445.1.1)">[17]</a><a class="cite" href="#cite-C28" title="[28] 强攻手存 (1445.2.6)">[28]</a></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section" id="sec-citations">
+      <h2 class="section-title"><span>⑤ 编号证据引用与溯源索引（Citations）</span><span>共 28 条实证</span></h2>
+      <div class="cite-grid"><div class="cite-card" id="cite-C1"><div class="cite-head"><span class="cite-num">[1] 奥斯曼普通新局</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">首日直辖 41 省、320 发展度，选择普通模式。</p><a class="cite-jump" href="#shot-run01_ottomans">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C2"><div class="cite-head"><span class="cite-num">[2] 补给前首日存档</span><span class="cite-kind">存档验真 · 1444.11.11</span></div><p class="cite-detail">国库 63.31 金，人力 7,592，三科均为 3 级。</p><a class="cite-jump" href="#save-1444-11-11">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C3"><div class="cite-head"><span class="cite-num">[3] 补给前资源</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">行政、外交、军事分别为 112、84、154 点。</p><a class="cite-jump" href="#shot-run01_day1">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C4"><div class="cite-head"><span class="cite-num">[4] cash 1500 回执</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">国库由 63 金升至 1,563 金，显示取整。</p><a class="cite-jump" href="#shot-run01_lab1229_01_cash_result">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C5"><div class="cite-head"><span class="cite-num">[5] manpower 50 回执</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">人力由 7,592 升至 57,592。</p><a class="cite-jump" href="#shot-run01_lab1229_02_manpower_result">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C6"><div class="cite-head"><span class="cite-num">[6] powerpoints 750 回执</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">三项由 112、84、154 升至 862、834、904，无溢出。</p><a class="cite-jump" href="#shot-run01_lab1229_03_powerpoints_result">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C7"><div class="cite-head"><span class="cite-num">[7] 三科升至四级</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">军科先升，步兵冲击与陆军士气提高。</p><a class="cite-jump" href="#shot-run01_three4">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C8"><div class="cite-head"><span class="cite-num">[8] 军事顾问的选择</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">宫廷可以直接聘用二级军事顾问，不用另花钱晋升。</p><a class="cite-jump" href="#shot-run01_milad">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C9"><div class="cite-head"><span class="cite-num">[9] 乌尔班大炮</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">四团炮兵在埃迪尔内集结。瓦尔纳的余波还缺第二位将领和剧情。</p><a class="cite-jump" href="#shot-run01_guns">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C10"><div class="cite-head"><span class="cite-num">[10] 造船要等多久</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">战舰现有七艘，另订十四艘桨帆战舰。第一战只能动用眼前的二十二艘船。</p><a class="cite-jump" href="#shot-run01_galleyorder">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C11"><div class="cite-head"><span class="cite-num">[11] 保护本地商人</span><span class="cite-kind">实机截图 · 1444.11.14</span></div><p class="cite-detail">接受外交关系代价，换取本地叛乱度下降和贸易竞争力提高。</p><a class="cite-jump" href="#shot-run01_tradea">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C12"><div class="cite-head"><span class="cite-num">[12] 乌尔班开价</span><span class="cite-kind">实机截图 · 1444.11.14</span></div><p class="cite-detail">付出 91.98 金，取得折价雇用士气顾问的机会。</p><a class="cite-jump" href="#shot-run01_engineer">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C13"><div class="cite-head"><span class="cite-num">[13] 选项日志</span><span class="cite-kind">控制台/运行日志 · 1444.11.11 – 1445.2.6</span></div><p class="cite-detail">游戏事件选项日志第 96 至 104 行，逐条列出事件编号、选项、脚本与中文正文来源。</p><a class="cite-jump" href="#event-source">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C14"><div class="cite-head"><span class="cite-num">[14] 瓦尔纳的余波</span><span class="cite-kind">实机截图 · 1444.11.19</span></div><p class="cite-detail">君士坦丁堡等地成为永久宣称目标。</p><a class="cite-jump" href="#shot-run01_claim">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C15"><div class="cite-head"><span class="cite-num">[15] 瓦尔纳大捷</span><span class="cite-kind">实机截图 · 1444.11.14</span></div><p class="cite-detail">剧情直接接上首行任务，取得 25 力量投射和 100 辉煌点数。</p><a class="cite-jump" href="#shot-run01_varna">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C16"><div class="cite-head"><span class="cite-num">[16] 元旦宣战前</span><span class="cite-kind">存档验真 · 1445.1.1</span></div><p class="cite-detail">两支部队均有将领，共 33,000 人。已完成两项任务，三科四级，国库 1,227.14 金。</p><a class="cite-jump" href="#save-1445-1-1">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C17"><div class="cite-head"><span class="cite-num">[17] 核实宣战理由</span><span class="cite-kind">实机截图 · 1445.1.1</span></div><p class="cite-detail">征服君士坦丁堡，拜占庭的附庸雅典参战。双方步骑炮合计为 11,000 对 33,000。</p><a class="cite-jump" href="#shot-run01_warcheck">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C18"><div class="cite-head"><span class="cite-num">[18] 向首都进军</span><span class="cite-kind">实机截图 · 1445.1.1</span></div><p class="cite-detail">十九团主力带四团炮兵，预计 1 月 9 日接战。</p><a class="cite-jump" href="#shot-run01_march">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C19"><div class="cite-head"><span class="cite-num">[19] 南线的任务</span><span class="cite-kind">实机截图 · 1445.1.1</span></div><p class="cite-detail">巴尔干军向雅典进发。</p><a class="cite-jump" href="#shot-run01_southorder">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C20"><div class="cite-head"><span class="cite-num">[20] 君士坦丁堡野战</span><span class="cite-kind">实机截图 · 1445.1.31</span></div><p class="cite-detail">我军损失 1,161 人，拜占庭八千人全部损失。日期为查看战报日。</p><a class="cite-jump" href="#shot-run01_ground">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C21"><div class="cite-head"><span class="cite-num">[21] 马尔马拉海首胜</span><span class="cite-kind">实机截图 · 1445.1.13</span></div><p class="cite-detail">二十二艘舰船无损，敌方损失一艘轻型船。日期为战报截图日。</p><a class="cite-jump" href="#shot-run01_front">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C22"><div class="cite-head"><span class="cite-num">[22] 第二份海战战报</span><span class="cite-kind">实机截图 · 1445.1.31</span></div><p class="cite-detail">敌方另失一艘轻型船。两份战报相继弹出，舰队依然完整。</p><a class="cite-jump" href="#shot-run01_land">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C23"><div class="cite-head"><span class="cite-num">[23] 君士坦丁堡的城墙</span><span class="cite-kind">实机截图 · 1445.2.2</span></div><p class="cite-detail">乌尔班的大炮降低当地 10% 防御效率。</p><a class="cite-jump" href="#shot-run01_walls">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C24"><div class="cite-head"><span class="cite-num">[24] 内部权力结构</span><span class="cite-kind">实机截图 · 1445.2.2</span></div><p class="cite-detail">围城期间同时收到奥斯曼腐化机制的警告。</p><a class="cite-jump" href="#shot-run01_court2">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C25"><div class="cite-head"><span class="cite-num">[25] 炮击前</span><span class="cite-kind">实机截图 · 1445.2.6</span></div><p class="cite-detail">守军一千，攻方一万八千余人，军事点 294。</p><a class="cite-jump" href="#shot-run01_fortmenu">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C26"><div class="cite-head"><span class="cite-num">[26] 炮击打开缺口</span><span class="cite-kind">实机截图 · 1445.2.6</span></div><p class="cite-detail">花费 49 军事点，围城面板从 -28% 变到 -7%。</p><a class="cite-jump" href="#shot-run01_barrage">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C27"><div class="cite-head"><span class="cite-num">[27] 发起强攻</span><span class="cite-kind">实机截图 · 1445.2.6</span></div><p class="cite-detail">再花 4 军事点，悬停显示正在进攻城墙。守军仍为一千。</p><a class="cite-jump" href="#shot-run01_assault">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C28"><div class="cite-head"><span class="cite-num">[28] 强攻手存</span><span class="cite-kind">存档验真 · 1445.2.6</span></div><p class="cite-detail">两军活跃，战争尚未结束。无贷款，无自动围城。</p><a class="cite-jump" href="#save-1445-2-6">定位正文证据 ↗</a></div></div>
+    </section>
+<section class="section" id="sec-chronicle"><h2 class="section-title"><span>⑥ 战役纪事（逐棒原始实录）</span><span>共 3 节</span></h2><article class="card"><h3>1445 年 2 月 6 日 · 炮击后强攻</h3><p>主力 18,333 人。开炮后仍有一千守军，尚未占城。</p></article><article class="card"><h3>1445 年 1 月 · 两线开战</h3><p>元旦对拜占庭宣战。北线赢得野战，南线围攻雅典，马尔马拉海两次获胜。</p></article><article class="card"><h3>1444 年 11 月 · 备战</h3><p>补给前保留原档。聘用顾问，升三科，编军、造舰，领取大炮和宣称。</p></article></section>
+<section class="section" id="sec-saves"><h2 class="section-title"><span>⑦ 存档核验</span><span>3 份存档</span></h2>
+<p>以下数值取自表中日期的存档。战报和截图可能已推进到下一个存档日之前。仅用 cash、manpower 和 powerpoints 补充资源，国库与人力不作自然增长比较。</p>
+<div class="table-wrap"><table><thead><tr><th>日期</th><th>直辖省</th><th>发展度</th><th>科技</th><th>任务</th><th>国库</th><th>贷款</th><th>州内省份</th><th>已用行政容量</th></tr></thead><tbody><tr id="save-1445-2-6"><td>1445.2.6</td><td>41</td><td>320.0</td><td>4/4/4</td><td>2</td><td>1,226</td><td>0</td><td>41</td><td>294.3</td></tr><tr id="save-1445-1-1"><td>1445.1.1</td><td>41</td><td>320.0</td><td>4/4/4</td><td>2</td><td>1,227</td><td>0</td><td>41</td><td>294.3</td></tr><tr id="save-1444-11-11"><td>1444.11.11</td><td>41</td><td>320.0</td><td>3/3/3</td><td>0</td><td>63</td><td>0</td><td>41</td><td>294.3</td></tr></tbody></table></div>
+<div class="card" id="trend" hidden><canvas id="progress"></canvas></div></section>
+<section class="section" id="sec-gallery"><h2 class="section-title"><span>⑧ 实机图集 · 点击查看原图</span><span>共 24 张</span></h2><div class="gallery"><a class="shot-card" id="shot-run01_assault" href="../../assets/TUR_Lab_1229/run01_assault.webp" target="_blank" rel="noopener"><img loading="lazy" alt="发起强攻" src="../../assets/TUR_Lab_1229/run01_assault.webp"><div class="shot-cap"><strong>发起强攻</strong><span>再花 4 军事点，悬停显示正在进攻城墙。守军仍为一千。</span></div></a><a class="shot-card" id="shot-run01_barrage" href="../../assets/TUR_Lab_1229/run01_barrage.webp" target="_blank" rel="noopener"><img loading="lazy" alt="炮击打开缺口" src="../../assets/TUR_Lab_1229/run01_barrage.webp"><div class="shot-cap"><strong>炮击打开缺口</strong><span>花费 49 军事点，围城面板从 -28% 变到 -7%。</span></div></a><a class="shot-card" id="shot-run01_fortmenu" href="../../assets/TUR_Lab_1229/run01_fortmenu.webp" target="_blank" rel="noopener"><img loading="lazy" alt="炮击前" src="../../assets/TUR_Lab_1229/run01_fortmenu.webp"><div class="shot-cap"><strong>炮击前</strong><span>守军一千，攻方一万八千余人，军事点 294。</span></div></a><a class="shot-card" id="shot-run01_court2" href="../../assets/TUR_Lab_1229/run01_court2.webp" target="_blank" rel="noopener"><img loading="lazy" alt="内部权力结构" src="../../assets/TUR_Lab_1229/run01_court2.webp"><div class="shot-cap"><strong>内部权力结构</strong><span>围城期间同时收到奥斯曼腐化机制的警告。</span></div></a><a class="shot-card" id="shot-run01_walls" href="../../assets/TUR_Lab_1229/run01_walls.webp" target="_blank" rel="noopener"><img loading="lazy" alt="君士坦丁堡的城墙" src="../../assets/TUR_Lab_1229/run01_walls.webp"><div class="shot-cap"><strong>君士坦丁堡的城墙</strong><span>乌尔班的大炮降低当地 10% 防御效率。</span></div></a><a class="shot-card" id="shot-run01_land" href="../../assets/TUR_Lab_1229/run01_land.webp" target="_blank" rel="noopener"><img loading="lazy" alt="第二份海战战报" src="../../assets/TUR_Lab_1229/run01_land.webp"><div class="shot-cap"><strong>第二份海战战报</strong><span>敌方另失一艘轻型船。两份战报相继弹出，舰队依然完整。</span></div></a><a class="shot-card" id="shot-run01_front" href="../../assets/TUR_Lab_1229/run01_front.webp" target="_blank" rel="noopener"><img loading="lazy" alt="马尔马拉海首胜" src="../../assets/TUR_Lab_1229/run01_front.webp"><div class="shot-cap"><strong>马尔马拉海首胜</strong><span>二十二艘舰船无损，敌方损失一艘轻型船。日期为战报截图日。</span></div></a><a class="shot-card" id="shot-run01_ground" href="../../assets/TUR_Lab_1229/run01_ground.webp" target="_blank" rel="noopener"><img loading="lazy" alt="君士坦丁堡野战" src="../../assets/TUR_Lab_1229/run01_ground.webp"><div class="shot-cap"><strong>君士坦丁堡野战</strong><span>我军损失 1,161 人，拜占庭八千人全部损失。日期为查看战报日。</span></div></a><a class="shot-card" id="shot-run01_southorder" href="../../assets/TUR_Lab_1229/run01_southorder.webp" target="_blank" rel="noopener"><img loading="lazy" alt="南线的任务" src="../../assets/TUR_Lab_1229/run01_southorder.webp"><div class="shot-cap"><strong>南线的任务</strong><span>巴尔干军向雅典进发。</span></div></a><a class="shot-card" id="shot-run01_march" href="../../assets/TUR_Lab_1229/run01_march.webp" target="_blank" rel="noopener"><img loading="lazy" alt="向首都进军" src="../../assets/TUR_Lab_1229/run01_march.webp"><div class="shot-cap"><strong>向首都进军</strong><span>十九团主力带四团炮兵，预计 1 月 9 日接战。</span></div></a><a class="shot-card" id="shot-run01_warcheck" href="../../assets/TUR_Lab_1229/run01_warcheck.webp" target="_blank" rel="noopener"><img loading="lazy" alt="核实宣战理由" src="../../assets/TUR_Lab_1229/run01_warcheck.webp"><div class="shot-cap"><strong>核实宣战理由</strong><span>征服君士坦丁堡，拜占庭的附庸雅典参战。双方步骑炮合计为 11,000 对 33,000。</span></div></a><a class="shot-card" id="shot-run01_varna" href="../../assets/TUR_Lab_1229/run01_varna.webp" target="_blank" rel="noopener"><img loading="lazy" alt="瓦尔纳大捷" src="../../assets/TUR_Lab_1229/run01_varna.webp"><div class="shot-cap"><strong>瓦尔纳大捷</strong><span>剧情直接接上首行任务，取得 25 力量投射和 100 辉煌点数。</span></div></a><a class="shot-card" id="shot-run01_claim" href="../../assets/TUR_Lab_1229/run01_claim.webp" target="_blank" rel="noopener"><img loading="lazy" alt="瓦尔纳的余波" src="../../assets/TUR_Lab_1229/run01_claim.webp"><div class="shot-cap"><strong>瓦尔纳的余波</strong><span>君士坦丁堡等地成为永久宣称目标。</span></div></a><a class="shot-card" id="shot-run01_engineer" href="../../assets/TUR_Lab_1229/run01_engineer.webp" target="_blank" rel="noopener"><img loading="lazy" alt="乌尔班开价" src="../../assets/TUR_Lab_1229/run01_engineer.webp"><div class="shot-cap"><strong>乌尔班开价</strong><span>付出 91.98 金，取得折价雇用士气顾问的机会。</span></div></a><a class="shot-card" id="shot-run01_tradea" href="../../assets/TUR_Lab_1229/run01_tradea.webp" target="_blank" rel="noopener"><img loading="lazy" alt="保护本地商人" src="../../assets/TUR_Lab_1229/run01_tradea.webp"><div class="shot-cap"><strong>保护本地商人</strong><span>接受外交关系代价，换取本地叛乱度下降和贸易竞争力提高。</span></div></a><a class="shot-card" id="shot-run01_galleyorder" href="../../assets/TUR_Lab_1229/run01_galleyorder.webp" target="_blank" rel="noopener"><img loading="lazy" alt="造船要等多久" src="../../assets/TUR_Lab_1229/run01_galleyorder.webp"><div class="shot-cap"><strong>造船要等多久</strong><span>战舰现有七艘，另订十四艘桨帆战舰。第一战只能动用眼前的二十二艘船。</span></div></a><a class="shot-card" id="shot-run01_guns" href="../../assets/TUR_Lab_1229/run01_guns.webp" target="_blank" rel="noopener"><img loading="lazy" alt="乌尔班大炮" src="../../assets/TUR_Lab_1229/run01_guns.webp"><div class="shot-cap"><strong>乌尔班大炮</strong><span>四团炮兵在埃迪尔内集结。瓦尔纳的余波还缺第二位将领和剧情。</span></div></a><a class="shot-card" id="shot-run01_milad" href="../../assets/TUR_Lab_1229/run01_milad.webp" target="_blank" rel="noopener"><img loading="lazy" alt="军事顾问的选择" src="../../assets/TUR_Lab_1229/run01_milad.webp"><div class="shot-cap"><strong>军事顾问的选择</strong><span>宫廷可以直接聘用二级军事顾问，不用另花钱晋升。</span></div></a><a class="shot-card" id="shot-run01_three4" href="../../assets/TUR_Lab_1229/run01_three4.webp" target="_blank" rel="noopener"><img loading="lazy" alt="三科升至四级" src="../../assets/TUR_Lab_1229/run01_three4.webp"><div class="shot-cap"><strong>三科升至四级</strong><span>军科先升，步兵冲击与陆军士气提高。</span></div></a><a class="shot-card" id="shot-run01_lab1229_03_powerpoints_result" href="../../assets/TUR_Lab_1229/run01_lab1229_03_powerpoints_result.webp" target="_blank" rel="noopener"><img loading="lazy" alt="powerpoints 750 回执" src="../../assets/TUR_Lab_1229/run01_lab1229_03_powerpoints_result.webp"><div class="shot-cap"><strong>powerpoints 750 回执</strong><span>三项由 112、84、154 升至 862、834、904，无溢出。</span></div></a><a class="shot-card" id="shot-run01_lab1229_02_manpower_result" href="../../assets/TUR_Lab_1229/run01_lab1229_02_manpower_result.webp" target="_blank" rel="noopener"><img loading="lazy" alt="manpower 50 回执" src="../../assets/TUR_Lab_1229/run01_lab1229_02_manpower_result.webp"><div class="shot-cap"><strong>manpower 50 回执</strong><span>人力由 7,592 升至 57,592。</span></div></a><a class="shot-card" id="shot-run01_lab1229_01_cash_result" href="../../assets/TUR_Lab_1229/run01_lab1229_01_cash_result.webp" target="_blank" rel="noopener"><img loading="lazy" alt="cash 1500 回执" src="../../assets/TUR_Lab_1229/run01_lab1229_01_cash_result.webp"><div class="shot-cap"><strong>cash 1500 回执</strong><span>国库由 63 金升至 1,563 金，显示取整。</span></div></a><a class="shot-card" id="shot-run01_day1" href="../../assets/TUR_Lab_1229/run01_day1.webp" target="_blank" rel="noopener"><img loading="lazy" alt="补给前资源" src="../../assets/TUR_Lab_1229/run01_day1.webp"><div class="shot-cap"><strong>补给前资源</strong><span>行政、外交、军事分别为 112、84、154 点。</span></div></a><a class="shot-card" id="shot-run01_ottomans" href="../../assets/TUR_Lab_1229/run01_ottomans.webp" target="_blank" rel="noopener"><img loading="lazy" alt="奥斯曼普通新局" src="../../assets/TUR_Lab_1229/run01_ottomans.webp"><div class="shot-cap"><strong>奥斯曼普通新局</strong><span>首日直辖 41 省、320 发展度，选择普通模式。</span></div></a></div></section></main>
+
+  <script>
+    (function() {
+      if (typeof Chart === 'undefined') return;
+      const gCol = 'rgba(255,255,255,0.08)';
+      const tCol = '#93a3bc';
+      const elTime = document.getElementById('cTimeAlloc');
+      if (elTime) {
+        new Chart(elTime, {
+          type: 'bar',
+          data: {
+            labels: ["从备战到强攻 (1444.11.11 – 1445.2.6)"],
+            datasets: [
+              { label: '空闲等待 (%)', data: [22.2], backgroundColor: 'rgba(255,179,71,0.78)', borderColor: '#ffb347', borderWidth: 1 },
+              { label: '打仗操控部队 (%)', data: [38.2], backgroundColor: 'rgba(255,107,107,0.78)', borderColor: '#ff6b6b', borderWidth: 1 },
+              { label: '发展经济与内政 (%)', data: [39.6], backgroundColor: 'rgba(61,220,151,0.78)', borderColor: '#3ddc97', borderWidth: 1 }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: '#e6ecf5' } } },
+            scales: {
+              x: { stacked: true, ticks: { color: tCol }, grid: { color: gCol } },
+              y: { stacked: true, max: 100, ticks: { color: tCol, callback: v => v + '%' }, grid: { color: gCol }, title: { display: true, text: '时间占比 (%)', color: '#e0b84c' } }
+            }
+          }
+        });
+      }
+      const elEv = document.getElementById('cEventAudit');
+      if (elEv) {
+        new Chart(elEv, {
+          type: 'bar',
+          data: {
+            labels: ["General 原版通用事件", "Mod 全局事件", "国家专属与特殊事件"],
+            datasets: [
+              { label: '已观测事件数（次）', data: [1.0, 0.0, 4.0], backgroundColor: 'rgba(90,169,255,0.72)', borderColor: '#5aa9ff', borderWidth: 1, yAxisID: 'y' },
+              { label: '估算平均文本量（字）', data: [97.0, 0.0, 172.2], backgroundColor: 'rgba(224,184,76,0.72)', borderColor: '#e0b84c', borderWidth: 1, yAxisID: 'y1' }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: '#e6ecf5' } } },
+            scales: {
+              x: { ticks: { color: tCol }, grid: { color: gCol } },
+              y: { position: 'left', beginAtZero: true, ticks: { color: '#5aa9ff' }, grid: { color: gCol }, title: { display: true, text: '事件次数', color: '#5aa9ff' } },
+              y1: { position: 'right', beginAtZero: true, ticks: { color: '#e0b84c' }, grid: { drawOnChartArea: false }, title: { display: true, text: '平均文本量（字）', color: '#e0b84c' } }
+            }
+          }
+        });
+      }
+    })();
+  </script>
+<script>const a=[["1444.11.11", 41, 320.0], ["1445.1.1", 41, 320.0], ["1445.2.6", 41, 320.0]]; if(a.length>1 && window.Chart){document.querySelector('#trend').hidden=false;Chart.defaults.color='#cfdbef';new Chart(document.querySelector('#progress'),{type:'line',data:{labels:a.map(x=>x[0]),datasets:[{label:'直辖省',data:a.map(x=>x[1]),borderColor:'#e0b84c',yAxisID:'y'},{label:'发展度',data:a.map(x=>x[2]),borderColor:'#5aa9ff',yAxisID:'dev'}]},options:{scales:{dev:{position:'right'}}}})} </script><!-- REPORT_NAV_START -->
+<style id="report-ux-nav-style">
+body:has(.lightbox.open) .report-float-nav{display:none} @media screen {body .report-float-nav[hidden]{display:none}}
+  .report-nav-dock-top {
+    position: fixed;
+    top: 12px;
+    right: 16px;
+    z-index: 9990;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: rgba(13, 16, 22, 0.88);
+    border: 1px solid rgba(106, 166, 255, 0.35);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(8px);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  }
+  .report-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    color: #e8edf5;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.12s ease, filter 0.12s ease;
+  }
+  .report-nav-pill:hover {
+    border-color: #6aa6ff;
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+  .report-nav-home {
+    background: #34c77b;
+    color: #07130d !important;
+    border-color: rgba(52, 199, 123, 0.8);
+  }
+  .report-nav-home:hover {
+    filter: brightness(1.08);
+    color: #07130d !important;
+  }
+  .report-float-nav {
+    position: fixed;
+    right: 20px;
+    bottom: 22px;
+    z-index: 9990;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  }
+  .report-float-btn {
+    appearance: none;
+    border: 1px solid #6aa6ff;
+    background: rgba(16, 21, 32, 0.94);
+    color: #eef3fb;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+    backdrop-filter: blur(8px);
+    transition: transform 0.12s ease;
+    display: none;
+  }
+  .report-float-btn:hover { transform: translateY(-2px); }
+  .report-float-btn.show { display: inline-flex; align-items: center; gap: 6px; }
+  .report-float-btn-back {
+    background: #6aa6ff;
+    color: #08101c !important;
+    border-color: #6aa6ff;
+  }
+  .report-flash-origin {
+    outline: 2px solid #34c77b !important;
+    background: rgba(52, 199, 123, 0.14) !important;
+    border-radius: 6px;
+    transition: background 0.5s ease;
+  }
+  @media print {
+    .report-nav-dock-top, .report-float-nav { display: none !important; }
+  }
+</style>
+
+<div hidden class="report-float-nav" aria-label="页内快速返回">
+  <button type="button" class="report-float-btn report-float-btn-back" id="report-btn-jump-back">↩ 返回刚才阅读处 (Esc)</button>
+  <button type="button" class="report-float-btn" id="report-btn-scroll-top">↑ 回到顶部</button>
+</div>
+<script id="report-ux-nav" data-url="./">
+(function() {
+  if (location.port==='8788' || window.__opsUxNavBound) return;
+  window.__opsUxNavBound = true;
+  document.querySelector('.report-float-nav').hidden=false;
+
+  let lastOriginEl = null;
+  let lastOriginY = null;
+  const backBtn = document.getElementById('report-btn-jump-back');
+  const topBtn = document.getElementById('report-btn-scroll-top');
+  const histBtn = document.getElementById('report-btn-hist-back');
+
+  if (histBtn) {
+    histBtn.addEventListener('click', function() {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = '../../';
+      }
+    });
+  }
+
+  function rememberOrigin(el) {
+    lastOriginEl = (el && el.closest && el.closest('p, li, tr, blockquote, aside, section, div')) || el || null;
+    lastOriginY = window.scrollY;
+    if (backBtn) backBtn.classList.add('show');
+  }
+
+  function jumpBackToOrigin() {
+    if (lastOriginEl && document.body.contains(lastOriginEl)) {
+      lastOriginEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      lastOriginEl.classList.remove('report-flash-origin');
+      void lastOriginEl.offsetWidth;
+      lastOriginEl.classList.add('report-flash-origin');
+      setTimeout(function() {
+        if (lastOriginEl) lastOriginEl.classList.remove('report-flash-origin');
+      }, 2000);
+    } else if (lastOriginY !== null) {
+      window.scrollTo({ top: lastOriginY, behavior: 'smooth' });
+    }
+    if (backBtn) backBtn.classList.remove('show');
+  }
+
+  if (backBtn) backBtn.addEventListener('click', jumpBackToOrigin);
+  if (topBtn) {
+    topBtn.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // Intercept in-page anchor / citation links to record origin & push browser history
+  document.addEventListener('click', function(ev) {
+    const a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    const rawHref = a.getAttribute('href') || '';
+    if (!rawHref || rawHref === '#') return;
+    const targetId = decodeURIComponent(rawHref.slice(1));
+    const targetEl = document.getElementById(targetId);
+    if (!targetEl) return;
+    rememberOrigin(a);
+    for(let d=targetEl.closest('details');d;d=d.parentElement.closest('details')) d.open=true;
+    ev.preventDefault();
+    targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    targetEl.classList.remove('report-flash-origin');
+    void targetEl.offsetWidth;
+    targetEl.classList.add('report-flash-origin');
+    setTimeout(function() { targetEl.classList.remove('report-flash-origin'); }, 1800);
+    if (window.location.hash !== rawHref) {
+      try { window.history.pushState({ opsAnchor: targetId, prevY: lastOriginY }, '', rawHref); } catch (e) {}
+    }
+  }, true);
+
+  // Wrap common switchTab(id) if present on page to sync browser history
+  if (typeof window.switchTab === 'function' && !window.switchTab.__opsWrapped) {
+    const origSwitch = window.switchTab;
+    const wrapped = function(id, fromPop) {
+      origSwitch(id);
+      if (!fromPop && window.location.hash !== '#' + id) {
+        try { window.history.pushState({ opsTab: id }, '', '#' + id); } catch (e) {}
+      }
+      if (backBtn) backBtn.classList.remove('show');
+    };
+    wrapped.__opsWrapped = true;
+    window.switchTab = wrapped;
+  }
+
+  window.addEventListener('popstate', function(ev) {
+    const st = ev.state || {};
+    if (st.opsTab && typeof window.switchTab === 'function') {
+      window.switchTab(st.opsTab, true);
+      return;
+    }
+    const h = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : '';
+    if (h) {
+      const el = document.getElementById(h);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else if (typeof st.prevY === 'number') {
+      window.scrollTo({ top: st.prevY, behavior: 'smooth' });
+    }
+  });
+
+  window.addEventListener('keydown', function(e) {
+    if (document.querySelector('.lightbox.open')) return;
+    if (e.key === 'Escape' && backBtn && backBtn.classList.contains('show')) {
+      jumpBackToOrigin();
+    }
+  }, true);
+
+  window.addEventListener('scroll', function() {
+    if (topBtn) topBtn.classList.toggle('show', window.scrollY > 360);
+  }, { passive: true });
+})();
+</script>
+<!-- REPORT_NAV_END -->
+</body></html>
