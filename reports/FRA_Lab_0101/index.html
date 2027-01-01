@@ -1,0 +1,462 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>法兰西新系统实测 · 1445 年 1 月 2 日 · EU4 实机测试报告中心</title><link rel="stylesheet" href="../../assets/style.css">
+<style>.shot-card img{object-fit:contain} .card{margin-bottom:1rem} .card h3{margin:0;color:var(--gold-soft)} .shot-card:hover{text-decoration:none} .hero-sub{color:#c0ccde} .gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script></head>
+<body><header class="topbar"><div class="topbar-inner"><a class="brand" href="../../"><span class="brand-badge">EU4</span>实机测试报告中心</a><a href="../TUR_Lab_1229/">查看上次限额战役</a></div></header>
+<main class="container"><section class="hero"><div class="hero-kicker">战役进行中 · 1444.11.11 至 1500.1.1 · 中文原版 · 独立试玩评价报告</div><h1>法兰西新系统实测 · 1445 年 1 月 2 日</h1><p class="hero-sub">法兰西对英开战，目标是曼恩。北线围攻卡昂，南线已抵波尔多。直辖 20 省、252 发展度，含五个封邑共 32 省、378 发展度。 还可补给 28,500 金、250,000 人力、行政外交军事各 2,250 点。</p>
+<div class="badges"><span class="badge gold">仅限三项资源命令</span><span class="badge ok">不读档重打</span><span class="badge blue">手动围城</span><span class="badge ok">五大评价板块 + 高亮/批注/引用</span></div></section>
+<section class="kpi-grid"><div class="kpi"><div class="kpi-label">存档日期</div><div class="kpi-val">1445.1.2</div></div><div class="kpi"><div class="kpi-label">直辖省份</div><div class="kpi-val">20</div></div><div class="kpi"><div class="kpi-label">发展度</div><div class="kpi-val">252.0</div></div><div class="kpi"><div class="kpi-label">陆军人数</div><div class="kpi-val">25,000</div></div><div class="kpi"><div class="kpi-label">科技</div><div class="kpi-val">4/4/4</div></div><div class="kpi"><div class="kpi-label">已完成任务</div><div class="kpi-val">0</div></div></section>
+<section id="ao-history" aria-label="战线回放">
+<style>
+#ao-history{--gold:#f4cc84;--muted:#adc0ce;color:#f4eee0;background:#101e2a;border:1px solid #314350;border-radius:18px;padding:clamp(12px,2vw,28px);margin:22px 0;font:15px/1.65 system-ui}
+#ao-history header,#ao-history .bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+#ao-history h2{margin:0 auto 0 0;font-size:26px;letter-spacing:.08em}
+#ao-history button,#ao-history select{font:inherit;color:#f4eee0;border:1px solid #546271;background:#1c3040;border-radius:8px;padding:6px 14px;cursor:pointer}
+#ao-history button:hover{border-color:var(--gold)}
+#ao-history b,#ao-history a{color:var(--gold)}
+#ao-history p{color:var(--muted);margin:10px 0}
+#ao-history .board{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:22px;margin:18px 0}
+#ao-history canvas{width:100%;border-radius:10px;display:block;cursor:crosshair;background:#0a151f;max-height:68vh;object-fit:contain}
+#ao-history .geo{align-self:center;min-width:0}
+#ao-history .kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 0;border-block:1px solid #394955}
+#ao-history .kpi b{display:block;font:600 24px/1.25 system-ui}
+#ao-history input{flex:1;min-width:120px;accent-color:#58ceb7}
+#ao-history small{font-size:13px;color:var(--muted)}
+#ao-history output{display:block;margin-top:6px;color:#d5e6ed;min-height:26px}
+@media(max-width:740px){#ao-history .board{grid-template-columns:1fr}#ao-history canvas{max-height:none}}
+</style>
+<header><h2>战线回放</h2><select aria-label="切换战役"></select><a class="source">查看本局战报 ↗</a></header>
+<p>拖动时间轴，或点选地图查看省份。切换战役时优先保留相同日期，缺档时显示此前最近的存档。</p>
+<div class="board"><div class="geo"><canvas width="800" height="500" aria-label="按实机存档着色的战役地图"></canvas>
+<div class="bar"><span style="color:#53d3b7">● 直辖</span><span style="color:#90a9ff">● 属国</span><span style="color:#ffc16b">● 占领外省</span><span style="color:#ff7d84">● 本土失守</span></div>
+<output>点击省份查询控制记录</output></div>
+<div><small class="seq"></small><h2 class="date"></h2><div class="kpi"></div>
+<p class="delta"></p><b>控制权变动</b><p class="changes"></p><small>省份颜色取自当日存档。变动来自 PDX Tools 对历史条目的重建，可能包括交还控制权，不能直接算作攻城胜场。</small></div></div>
+<div class="bar"><button class="play">播放</button><button class="prev" aria-label="上一档">‹</button><input type="range" min="0" aria-label="存档序号"><button class="next" aria-label="下一档">›</button><button class="end">末档</button></div>
+<p class="timing"></p><small>每帧对应一份真实存档，播放间隔固定。战役时长和投入时间需分开看。解析使用 EU4Save 与 PDX Tools，底图使用本局省界。</small>
+<script>
+(()=>{
+const runs=[{"key":"FRA_Lab_0101","frames":[{"date":"1444.11.11","tag":"FRA","cities":20,"dev":252.0,"subject_dev":126.0,"missions":0,"manpower":11798,"loans_count":0,"provinces":[[175,2],[176,2],[179,1],[180,1],[182,2],[183,1],[184,2],[185,1],[186,1],[190,2],[194,1],[195,1],[196,1],[198,2],[199,2],[200,1],[203,1],[204,1],[2753,1],[4111,1],[4112,1],[4386,1],[4387,2],[4388,1],[4389,1],[4390,1],[4391,1],[4694,2],[4695,1],[4697,2],[4776,2],[4777,2]]},{"date":"1445.1.1","tag":"FRA","cities":20,"dev":252.0,"subject_dev":126.0,"missions":0,"manpower":61438,"loans_count":0,"provinces":[[175,2],[176,2],[179,1],[180,1],[182,2],[183,1],[184,2],[185,1],[186,1],[190,2],[194,1],[195,1],[196,1],[198,2],[199,2],[200,1],[203,1],[204,1],[2753,1],[4111,1],[4112,1],[4386,1],[4387,2],[4388,1],[4389,1],[4390,1],[4391,1],[4694,2],[4695,1],[4697,2],[4776,2],[4777,2]]},{"date":"1445.1.2","tag":"FRA","cities":20,"dev":252.0,"subject_dev":126.0,"missions":0,"manpower":61438,"loans_count":0,"provinces":[[175,2],[176,2],[179,1],[180,1],[182,2],[183,1],[184,2],[185,1],[186,1],[190,2],[194,1],[195,1],[196,1],[198,2],[199,2],[200,1],[203,1],[204,1],[2753,1],[4111,1],[4112,1],[4386,1],[4387,2],[4388,1],[4389,1],[4390,1],[4391,1],[4694,2],[4695,1],[4697,2],[4776,2],[4777,2]]}],"names":{"175":"阿马尼亚克","176":"贝亚恩","179":"贝里","180":"上普瓦图","182":"瓦卢瓦","183":"巴黎","184":"奥尔良","185":"内穆尔","186":"兰斯","190":"波旁","194":"佩里戈尔","195":"利穆赞","196":"图卢兹","198":"鲁埃格","199":"奥弗涅","200":"蒙彼利埃","203":"里昂","204":"多菲内","2753":"纳博讷","4111":"圣通日","4112":"凯尔西","4386":"下普瓦图","4387":"昂古莫瓦","4388":"沙特尔","4389":"图赖讷","4390":"特鲁瓦","4391":"维瓦赖","4694":"Foix","4695":"Carcassonne","4697":"La Marche","4776":"Blois","4777":"Forez"},"bitmap":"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","captures":[["1415.10.25",4385,"FRA","ENG","FRA"],["1415.10.25",168,"FRA","ENG","FRA"],["1419.1.19",167,"FRA","ENG","FRA"],["1420.1.1",183,"FRA","ENG","FRA"],["1420.1.1",4388,"FRA","ENG","FRA"],["1437.1.1",183,"ENG","FRA","FRA"],["1437.1.1",4388,"ENG","FRA","FRA"]],"time":{"seconds":{"war":96.448,"economy":83.333,"diplomacy":186.778,"event":91.312,"advance":155.166,"tool":130.142,"handoff":61.924,"unknown":26.521},"interrupted":0}}],root=document.getElementById('ao-history'),get=s=>root.querySelector(s),
+select=get('select'),slider=get('input'),map=get('canvas'),ctx=map.getContext('2d'),play=get('.play');
+const titles={TUR_Limited_1228:'奥斯曼 · 限额局',TUR_Punctum_1226:'奥斯曼 · 三键局'};
+const colors=[[0,0,0],[83,211,183],[144,169,255],[255,193,107],[255,125,132]],labels=['其他','直辖','属国','占领外省','本土失守'];
+let run,frame,pixels,img,interval,selected,token=0;
+const number=s=>s.split('.').map(Number).reduce((a,b)=>a*100+b,0);
+runs.forEach((r,i)=>select.add(new Option(titles[r.key]||r.key,i)));
+function stop(){clearInterval(interval);interval=null;play.textContent='播放'}
+function note(){
+ const events=run.captures.filter(c=>number(c[0])<=number(frame.date)&&(!selected||c[1]===selected));
+ get('output').textContent=selected?(run.names[selected]||'省份')+' · '+selected+' · '+labels[(frame.provinces.find(p=>p[0]===selected)||[0,0])[1]]:'点击省份查询控制记录';
+ get('.changes').textContent=events.slice(-3).reverse().map(c=>c[0]+' '+(run.names[c[1]]||c[1])+' '+c[2]+' → '+c[3]).join(' ｜ ')||'截至此档无匹配记录';
+}
+function draw(i){
+ if(!pixels)return;
+ i=Math.max(0,Math.min(run.frames.length-1,i));slider.value=i;frame=run.frames[i];
+ const prev=run.frames[Math.max(0,i-1)],m=new Map(frame.provinces);
+ const table=new Uint8Array(65536);for(const [id,v] of m)table[id]=v;
+ const out=img.data;
+ for(let k=0;k<out.length;k+=4){
+  const id=pixels[k]+256*pixels[k+1],v=table[id],land=pixels[k+2];
+  const rgb=v?colors[v]:(land?[50,67,77]:[13,32,47]),light=land===1?.65:1;
+  for(let j=0;j<3;j++)out[k+j]=selected&&id===selected?250:rgb[j]*light;
+  out[k+3]=255;
+ }
+ ctx.putImageData(img,0,0);
+ get('.date').textContent=frame.date;
+ get('.seq').textContent=frame.tag+'  /  存档 '+(i+1)+' of '+run.frames.length;
+ const box=get('.kpi');box.replaceChildren();
+ for(const [name,v] of [['直辖省',frame.cities],['任务',frame.missions],['直辖发展度',frame.dev],['含属国发展度',+(frame.dev+frame.subject_dev).toFixed(1)],['人力',frame.manpower.toLocaleString()],['贷款',frame.loans_count]]){
+ const cell=document.createElement('div'),value=document.createElement('b');value.textContent=v;cell.append(name,value);box.append(cell)}
+ get('.delta').textContent=i?'较前档直辖省变化 '+(frame.cities-prev.cities)+'，任务新增 '+(frame.missions-prev.missions)+'。':'首份可核对的存档';
+ note();
+}
+function load(){
+ stop();const idx=++token,day=frame?number(frame.date):Infinity;
+ run=runs[+select.value];selected=0;pixels=null;
+ get('.source').href='https://doragonz0698-dotcom.github.io/eu4-playtest-reports/reports/'+encodeURIComponent(run.key)+'/';
+ slider.max=run.frames.length-1;
+ const names={war:'军事',economy:'内政',diplomacy:'外交',event:'事件',advance:'走日',tool:'工具',handoff:'交接',unknown:'未分类'};
+ get('.timing').textContent=run.time?'操作计时 · '+Object.entries(run.time.seconds).map(([k,v])=>names[k]+' '+v+' 秒').join(' / ')+'，中断 '+run.time.interrupted+' 段':'历史档仅有截图间隔估算，未计入操作计时。';
+ const src=new Image();
+ src.onload=()=>{if(token!==idx)return;map.width=src.width;map.height=src.height;ctx.drawImage(src,0,0);
+ pixels=ctx.getImageData(0,0,src.width,src.height).data;img=ctx.createImageData(src.width,src.height);
+ draw(run.frames.findLastIndex(f=>number(f.date)<=day))};
+ src.src='data:image/png;base64,'+run.bitmap;
+}
+select.onchange=load;
+map.onclick=e=>{if(!pixels)return;const box=map.getBoundingClientRect(),scale=Math.min(box.width/map.width,box.height/map.height),
+ x=Math.floor((e.clientX-box.left-(box.width-map.width*scale)/2)/scale),y=Math.floor((e.clientY-box.top-(box.height-map.height*scale)/2)/scale);
+ if(x<0||y<0||x>=map.width||y>=map.height)return;
+ const k=4*(y*map.width+x);selected=pixels[k]+256*pixels[k+1];draw(+slider.value)};
+slider.oninput=()=>{stop();draw(+slider.value)};
+get('.prev').onclick=()=>{stop();draw(+slider.value-1)};
+get('.next').onclick=()=>{stop();draw(+slider.value+1)};
+get('.end').onclick=()=>{stop();draw(+slider.max)};
+play.onclick=()=>{if(interval)return stop();if(slider.value===slider.max)draw(0);play.textContent='暂停';
+ interval=setInterval(()=>{draw(+slider.value+1);if(slider.value===slider.max)stop()},430)};
+load();
+})();
+</script></section>
+
+<nav class="toc-bar" aria-label="报告导览"><span class="toc-label">报告导览</span><a class="toc-link" href="#sec-eval">① 玩家体感与节奏总评</a><a class="toc-link" href="#sec-time">② 时间投入占比</a><a class="toc-link" href="#sec-events">③ 事件三分类审计</a><a class="toc-link" href="#sec-console">④ 控制台台账与分段对照</a><a class="toc-link" href="#sec-citations">⑤ 证据引用 (32)</a><a class="toc-link" href="#sec-chronicle">⑥ 战役纪事</a><a class="toc-link" href="#sec-saves">⑦ 存档核验</a><a class="toc-link" href="#sec-gallery">⑧ 实机图集 (28)</a></nav>
+    <section class="section" id="sec-eval">
+      <h2 class="section-title"><span>① 独立试玩员「玩家体感与游戏节奏评价」总评</span><span>中文原版 1.37.5 · 第 1 棒</span></h2>
+      <div class="hl-legend"><strong>阅读高亮图例：</strong><span><mark class="hl-peak">节奏爽点 / 正向高光</mark></span><span><mark class="hl-friction">卡点 / 坐牢 / 空窗期</mark></span><span><mark class="hl-console">控制台资源干预</mark></span><span><mark class="hl-alert">异常 / 风险 / 纠偏</mark></span><span><span class="cite">[1]</span> 点击直达证据溯源</span></div>
+      <div class="verdict-banner">
+        <div class="badges"><span class="badge ok">阿拉贡结盟</span><span class="badge warn">三面宿敌</span><span class="badge blue">首日三次补给</span></div>
+        <h3>两支军队，两种收复失地的条件</h3>
+        <p>我先翻了任务页，发现，<mark class="hl-peak">南线可以在和谈前完成任务</mark>，条件是波尔多和拉布尔都由法军控制。<a class="cite" href="#cite-C11" title="[11] 阿基坦的另一条路">[11]</a> 诺曼底的要求更严，光占城还不够。<a class="cite" href="#cite-C10" title="[10] 诺曼底的条件">[10]</a> 我把比罗留在北线，让迪努瓦从南方往波尔多方向靠拢。<a class="cite" href="#cite-C12" title="[12] 分配两名将领">[12]</a><a class="cite" href="#cite-C23" title="[23] 南线先动">[23]</a> <a class="cite" href="#cite-C2" title="[2] 补给前首日存档 (1444.11.11)">[2]</a><a class="cite" href="#cite-C6" title="[6] powerpoints 750 回执 (1444.11.11)">[6]</a><a class="cite" href="#cite-C12" title="[12] 分配两名将领 (1444.11.11)">[12]</a><a class="cite" href="#cite-C23" title="[23] 南线先动 (1444.11.11)">[23]</a></p>
+        <aside class="anno-box anno-peak"><span class="anno-label">总评批注</span>两支陆军一共两万五千人。首日补给解决了科技和补员的压力，能不能让两位将领各自及时到场仍然得靠调度。</aside>
+      </div>
+      <div class="eval-grid"><article class="eval-card kind-steady"><div class="eval-head"><div><h4>第一个月的外交</h4><div class="eval-sub">1444.11.11 – 1445.1.2</div></div><span class="badge gold">有准备时间</span></div><p class="eval-body"><mark class="hl-friction">首月无法宣战</mark>，地图上的英格兰也并非唯一对手。<a class="cite" href="#cite-C14" title="[14] 首日先看能不能打">[14]</a> 卡斯蒂利亚和勃艮第同时把我列为宿敌。我先拉上了阿拉贡，还派人去普罗旺斯积累人情。<a class="cite" href="#cite-C15" title="[15] 三面树敌">[15]</a><a class="cite" href="#cite-C16" title="[16] 阿拉贡的回信">[16]</a><a class="cite" href="#cite-C17" title="[17] 普罗旺斯的人情">[17]</a> <a class="cite" href="#cite-C14" title="[14] 首日先看能不能打 (1444.11.11)">[14]</a><a class="cite" href="#cite-C15" title="[15] 三面树敌 (1444.11.11)">[15]</a><a class="cite" href="#cite-C16" title="[16] 阿拉贡的回信 (1444.11.11)">[16]</a></p><aside class="anno-box anno-steady"><span class="anno-label">节奏批注</span>同盟会占用外交关系名额。这笔开销要与西南边境的安全一起看。</aside></article></div>
+      <div class="eval-grid"><article class="eval-card kind-steady"><div class="eval-head"><h4>弹窗与决策</h4><span class="badge blue">确认消息占了开局的不少时间</span></div><p class="eval-body">百年战争的开场给了我一段背景和一个确认按钮。之后又有枢机、新教宗和诏书通知。这个月真正需要我做取舍的是把外交官派往哪一国。<a class="cite" href="#cite-C3" title="[3] 法兰西百年战争">[3]</a><a class="cite" href="#cite-C17" title="[17] 普罗旺斯的人情">[17]</a><a class="cite" href="#cite-C19" title="[19] 教廷的通知">[19]</a><a class="cite" href="#cite-C20" title="[20] 新教宗">[20]</a><a class="cite" href="#cite-C22" title="[22] 教宗的第一项决定">[22]</a> <a class="cite" href="#cite-C3" title="[3] 法兰西百年战争 (1444.11.11)">[3]</a><a class="cite" href="#cite-C13" title="[13] 选项日志 (1444.11.11 – 1445.1.2)">[13]</a><a class="cite" href="#cite-C22" title="[22] 教宗的第一项决定 (1444.12.1)">[22]</a></p><aside class="anno-box anno-steady"><span class="anno-label">平衡性批注</span>战报把外交回信和宗教通知单独记录，避免把阅读次数当作剧情抉择次数。</aside></article></div>
+    </section>
+    <section class="section" id="sec-time">
+      <h2 class="section-title"><span>② 时间投入占比量化评估（空闲等待 vs 打仗操控 vs 经济内政）</span><span>分阶段拆解</span></h2>
+      <div class="meta-callout"><strong>统计口径说明：</strong>第 1 棒按实机活动计时。走日 155.2 秒计入等待，包含自动结算、进档检查与暂停确认。军事 96.4 秒。内政包括经济 83.3 秒、外交 186.8 秒、事件 91.3 秒。排除工具 130.1 秒、交接 61.9 秒、未分类 26.5 秒。按当前操作计时，事件关闭后自行走日可能与操作重叠。</div>
+      <div class="card"><div class="chart-wrap"><canvas id="cTimeAlloc"></canvas></div></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>阶段 / 年份区间</th>
+              <th class="num">空闲等待</th>
+              <th class="num">打仗操控部队</th>
+              <th class="num">发展经济/内政</th>
+              <th>占比分布</th>
+              <th>节奏体感与卡点批注</th>
+            </tr>
+          </thead>
+          <tbody><tr><td><strong>外交与首战部署</strong><br><span class="eval-sub">1444.11.11 – 1445.1.2</span></td><td class="num"><mark class="hl-friction">25.3%</mark></td><td class="num"><mark class="hl-alert">15.7%</mark></td><td class="num"><mark class="hl-peak">59%</mark></td><td><div class="alloc-bar" title="空闲 25.3% / 打仗 15.7% / 内政 59%"><div class="alloc-idle" style="width:25.3%"></div><div class="alloc-war" style="width:15.7%"></div><div class="alloc-econ" style="width:59.0%"></div></div></td><td class="td-wrap">首月花时间核实结盟、宿敌与收复核心条件。<br><span class="eval-sub">批注：等待只反映步进工具运行时间，不能直接折算玩家无事可做的时间。</span> <a class="cite" href="#cite-C10" title="[10] 诺曼底的条件 (1444.11.11)">[10]</a><a class="cite" href="#cite-C17" title="[17] 普罗旺斯的人情 (1444.11.11)">[17]</a><a class="cite" href="#cite-C23" title="[23] 南线先动 (1444.11.11)">[23]</a></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section" id="sec-events">
+      <h2 class="section-title"><span>③ 事件频率与文本量三分类审计</span><span>General · Mod 全局 · 国家专属</span></h2>
+      <div class="meta-callout"><strong>事件审计口径（1444.11.11 – 1445.1.2）：</strong><mark class="hl-peak">1 次已记录选择，共 209 个正文字符</mark>。以游戏日志的选项记录为准，步进不发送定时回车。日志按选项回执统计，不能视为全部弹窗。按 0.14 游戏年除以次数折算间隔，无法据此确定每次弹窗的时刻。按中文正文模板计数，含标点，去掉颜色、空白和动态变量，排除标题、选项及悬停说明。各国剧情和法兰西特殊机制归专属或特殊，其余共享事件归通用。可展开逐条核查。<a class="cite" href="#cite-C13" title="[13] 选项日志">[13]</a> 首棒由系统登记的另有 7 条普通通知没有事件选项回执，已逐张看图，未计入选择频率。</div>
+      <div class="card"><div class="chart-wrap"><canvas id="cEventAudit"></canvas></div></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>事件分类</th>
+              <th class="num">观测次数</th>
+              <th>弹出频率 / 平均间隔</th>
+              <th class="num">平均文本量（字）</th>
+              <th class="num">累计文本量（字）</th>
+              <th>代表事件与批注</th>
+            </tr>
+          </thead>
+          <tbody><tr><td><strong>General 原版通用事件</strong><br><code>general</code></td><td class="num"><strong>0</strong></td><td>N/A</td><td class="num">0</td><td class="num">0</td><td class="td-wrap">暂无记录<br><span class="eval-sub">批注：只统计可核实的事件选项，不计外国通知。</span> <a class="cite" href="#cite-C13" title="[13] 选项日志 (1444.11.11 – 1445.1.2)">[13]</a></td></tr><tr><td><strong>Mod 全局事件</strong><br><code>mod_global</code></td><td class="num"><strong>0</strong></td><td>N/A</td><td class="num">0</td><td class="num">0</td><td class="td-wrap">暂无记录<br><span class="eval-sub">批注：仅加载中文补丁，玩法模组事件为零。</span> <a class="cite" href="#cite-C13" title="[13] 选项日志 (1444.11.11 – 1445.1.2)">[13]</a></td></tr><tr><td><strong>国家专属与特殊事件</strong><br><code>country_special</code></td><td class="num"><strong>1</strong></td><td>约 1.7 个月一次</td><td class="num">209.0</td><td class="num">209</td><td class="td-wrap">法兰西百年战争<br><span class="eval-sub">批注：法兰西开局先交代百年战争背景。样本还短，频率不能外推。</span> <a class="cite" href="#cite-C13" title="[13] 选项日志 (1444.11.11 – 1445.1.2)">[13]</a></td></tr></tbody>
+        </table>
+      </div>
+      <details class="card" id="event-source" style="margin-top:16px;"><summary style="cursor:pointer;color:var(--gold-soft);font-weight:700;">逐条核对 1 次事件选择与中文文本来源（展开明细）</summary><p style="color:var(--muted);font-size:0.84rem;margin:10px 0 12px;">行号取自本局 game.log，选项从 0 编号；省略号代表随游戏动态变化的名称；未公开原始日志或本地路径。</p><div class="table-wrap"><table><thead><tr><th>日志行</th><th>类别</th><th>事件</th><th>事件编号</th><th>选项</th><th>字数</th><th>脚本行</th><th>中文正文行</th></tr></thead><tbody><tr id="log-96"><td>96</td><td>专属 / 特殊</td><td>法兰西百年战争</td><td>flavor_fra.206</td><td>0</td><td>209</td><td>FlavorFRA.txt L3319</td><td>domination_l_english.yml L268</td></tr></tbody></table></div></details><script>(function(){function openEv(){var h=location.hash||'';if(h==='#event-source'||h.indexOf('#log-')===0){var el=document.getElementById('event-source');if(el)el.open=true;}}window.addEventListener('hashchange',openEv);openEv();})();</script>
+    </section>
+    <section class="section" id="sec-console">
+      <h2 class="section-title"><span>④ 控制台使用独立台账 + 自然年份／控制台年份分段对照</span><span>共 3 条命令</span></h2>
+      <div class="meta-callout"><strong>控制台规则与审计说明：</strong>整局最多 30,000 金、300,000 人力、行政外交军事各 3,000 点。按输入面值计，溢出不返还。人力以千人为单位，点数命令同步消耗三项额度。<mark class="hl-console">首日补给的影响延续至后面的无追加时段</mark>。</div>
+      <div class="table-wrap" style="margin-bottom:18px;">
+        <table>
+          <thead>
+            <tr>
+              <th class="num">序号</th>
+              <th>游戏日期</th>
+              <th>命令与数值</th>
+              <th>使用原因</th>
+              <th>前后变化与试玩员批注</th>
+            </tr>
+          </thead>
+          <tbody><tr id="console-1"><td class="num">#1</td><td><strong>1444.11.11</strong></td><td><span class="cmd-pill">cash 1500</span></td><td class="td-wrap">对照上局首日，承担顾问、常备军和海防费用</td><td class="td-wrap">国库由 66 金升至 1,566 金，显示取整。 <a class="cite" href="#cite-C4" title="[4] cash 1500 回执 (1444.11.11)">[4]</a></td></tr><tr id="console-2"><td class="num">#2</td><td><strong>1444.11.11</strong></td><td><span class="cmd-pill">manpower 50</span></td><td class="td-wrap">对照上局首日，准备诺曼底和阿基坦两线围城补员</td><td class="td-wrap">人力由 11,798 升至 61,798。 <a class="cite" href="#cite-C5" title="[5] manpower 50 回执 (1444.11.11)">[5]</a></td></tr><tr id="console-3"><td class="num">#3</td><td><strong>1444.11.11</strong></td><td><span class="cmd-pill">powerpoints 750</span></td><td class="td-wrap">对照上局首日，优先军事科技和首战准备</td><td class="td-wrap">三项由 84、98、84 升至 834、848、834，未溢出。 <a class="cite" href="#cite-C6" title="[6] powerpoints 750 回执 (1444.11.11)">[6]</a></td></tr></tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>时间段</th>
+              <th>运行模式</th>
+              <th class="num">控制台次数</th>
+              <th>省数变化</th>
+              <th>发展度变化</th>
+              <th>自然 vs 补给期发育对照与批注</th>
+            </tr>
+          </thead>
+          <tbody><tr><td><strong>1444.11.11</strong></td><td><span class="badge seg-console">含控制台补给</span></td><td class="num">3</td><td>20 → 20</td><td>252 → 252</td><td class="td-wrap">三科到四级，聘用三位顾问，两军配将。<br><span class="eval-sub">批注：先存下补给前的原档。</span> <a class="cite" href="#cite-C2" title="[2] 补给前首日存档 (1444.11.11)">[2]</a><a class="cite" href="#cite-C4" title="[4] cash 1500 回执 (1444.11.11)">[4]</a><a class="cite" href="#cite-C5" title="[5] manpower 50 回执 (1444.11.11)">[5]</a><a class="cite" href="#cite-C6" title="[6] powerpoints 750 回执 (1444.11.11)">[6]</a><a class="cite" href="#cite-C8" title="[8] 三科四级 (1444.11.11)">[8]</a></td></tr><tr><td><strong>1444.11.12 – 1445.1.2</strong></td><td><span class="badge seg-natural">期间无追加命令</span></td><td class="num">0</td><td>20 → 20</td><td>252 → 252</td><td class="td-wrap">对英宣战，目标曼恩。<br><span class="eval-sub">批注：此段没有追加资源，仍在战争中。</span> <a class="cite" href="#cite-C25" title="[25] 收复曼恩 (1444.12.14)">[25]</a><a class="cite" href="#cite-C26" title="[26] 法国对英宣战 (1444.12.14)">[26]</a><a class="cite" href="#cite-C31" title="[31] 对英开战后 (1445.1.2)">[31]</a></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section" id="sec-citations">
+      <h2 class="section-title"><span>⑤ 编号证据引用与溯源索引（Citations）</span><span>共 32 条实证</span></h2>
+      <div class="cite-grid"><div class="cite-card" id="cite-C1"><div class="cite-head"><span class="cite-num">[1] 法兰西普通新局</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">选择 1444 年 11 月 11 日的法兰西，普通模式。</p><a class="cite-jump" href="#shot-run01_start">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C2"><div class="cite-head"><span class="cite-num">[2] 补给前首日存档</span><span class="cite-kind">存档验真 · 1444.11.11</span></div><p class="cite-detail">直辖二十省、252 发展度，五个封邑另有十二省、126 发展度。国库 66.57 金，人力 11,798。</p><a class="cite-jump" href="#save-1444-11-11">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C3"><div class="cite-head"><span class="cite-num">[3] 法兰西百年战争</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">开局介绍只有一个确认选项。三科点数 84、98、84。</p><a class="cite-jump" href="#shot-run01_hundred">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C4"><div class="cite-head"><span class="cite-num">[4] cash 1500 回执</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">国库由 66 金升至 1,566 金，显示取整。</p><a class="cite-jump" href="#shot-run01_fra0101_01_cash_result">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C5"><div class="cite-head"><span class="cite-num">[5] manpower 50 回执</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">人力由 11,798 升至 61,798。</p><a class="cite-jump" href="#shot-run01_fra0101_02_manpower_result">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C6"><div class="cite-head"><span class="cite-num">[6] powerpoints 750 回执</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">三项由 84、98、84 升至 834、848、834，未溢出。</p><a class="cite-jump" href="#shot-run01_fra0101_03_powerpoints_result">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C7"><div class="cite-head"><span class="cite-num">[7] 先把军科升到四级</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">军事战术提升 0.25，陆军士气增加 0.50。</p><a class="cite-jump" href="#shot-run01_milup">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C8"><div class="cite-head"><span class="cite-num">[8] 三科四级</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">行政、外交和军事分别剩下 241、253、236 点。</p><a class="cite-jump" href="#shot-run01_three4">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C9"><div class="cite-head"><span class="cite-num">[9] 外交顾问</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">雇用二级顾问，每月两金，改善关系提高 20%。</p><a class="cite-jump" href="#shot-run01_dipad">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C10"><div class="cite-head"><span class="cite-num">[10] 诺曼底的条件</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">英格兰手里的省份需要转为法兰西或符合条件的属国所有。</p><a class="cite-jump" href="#shot-run01_normandy">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C11"><div class="cite-head"><span class="cite-num">[11] 阿基坦的另一条路</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">波尔多和拉布尔允许法军直接占领来达成条件。</p><a class="cite-jump" href="#shot-run01_aquitaine">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C12"><div class="cite-head"><span class="cite-num">[12] 分配两名将领</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">让比罗带王家陆军攻堡，让迪努瓦率佛兰德军在南方作战。</p><a class="cite-jump" href="#shot-run01_generals">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C13"><div class="cite-head"><span class="cite-num">[13] 选项日志</span><span class="cite-kind">控制台/运行日志 · 1444.11.11 – 1445.1.2</span></div><p class="cite-detail">游戏事件选项日志第 96 至 96 行，逐条列出事件编号、选项、脚本与中文正文来源。</p><a class="cite-jump" href="#event-source">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C14"><div class="cite-head"><span class="cite-num">[14] 首日先看能不能打</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">英格兰有葡萄牙支持。已有收复核心的理由，但游戏首月限制宣战。</p><a class="cite-jump" href="#shot-run01_engwar">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C15"><div class="cite-head"><span class="cite-num">[15] 三面树敌</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">英格兰、勃艮第和卡斯蒂利亚都把我们列为宿敌。</p><a class="cite-jump" href="#shot-run01_rivals">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C16"><div class="cite-head"><span class="cite-num">[16] 阿拉贡的回信</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">对方同意结盟。外交关系会超出上限，需要权衡点数开销。</p><a class="cite-jump" href="#shot-run01_prep">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C17"><div class="cite-head"><span class="cite-num">[17] 普罗旺斯的人情</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">派外交官积累人情，以便逐步换取信任。</p><a class="cite-jump" href="#shot-run01_curry">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C18"><div class="cite-head"><span class="cite-num">[18] 普罗旺斯的盟约</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">法国外交页显示同盟。首日档外交段第 1660665 行起记录盟约，截止日写为 1453 年 7 月 18 日，首日有效。</p><a class="cite-jump" href="#shot-run01_provence">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C19"><div class="cite-head"><span class="cite-num">[19] 教廷的通知</span><span class="cite-kind">实机截图 · 1444.11.13</span></div><p class="cite-detail">这条枢机消息只能确认，不纳入事件选项统计。</p><a class="cite-jump" href="#shot-run01_nov">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C20"><div class="cite-head"><span class="cite-num">[20] 新教宗</span><span class="cite-kind">实机截图 · 1444.11.24</span></div><p class="cite-detail">克莱孟七世忠于教宗国。查阅通知后继续推进日期。</p><a class="cite-jump" href="#shot-run01_check4">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C21"><div class="cite-head"><span class="cite-num">[21] 羞辱宿敌的理由</span><span class="cite-kind">实机截图 · 1444.12.1</span></div><p class="cite-detail">月初出现三个新理由，目标均为羞辱。要收回失地，仍得点选收复核心。</p><a class="cite-jump" href="#shot-run01_dec2">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C22"><div class="cite-head"><span class="cite-num">[22] 教宗的第一项决定</span><span class="cite-kind">实机截图 · 1444.12.1</span></div><p class="cite-detail">金玺诏书使发展成本下降 5%。</p><a class="cite-jump" href="#shot-run01_dec3">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C23"><div class="cite-head"><span class="cite-num">[23] 南线先动</span><span class="cite-kind">实机截图 · 1444.11.11</span></div><p class="cite-detail">迪努瓦率一万一千人，先向英属波尔多以东的阿马尼亚克封邑移动。</p><a class="cite-jump" href="#shot-run01_rally">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C24"><div class="cite-head"><span class="cite-num">[24] 首月后重查参战方</span><span class="cite-kind">实机截图 · 1444.12.14</span></div><p class="cite-detail">葡萄牙之外，蒂龙、阿尔斯特也会帮助英格兰。战前预测两边陆军分别为四万九千和五万四千。</p><a class="cite-jump" href="#shot-run01_declare">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C25"><div class="cite-head"><span class="cite-num">[25] 收复曼恩</span><span class="cite-kind">实机截图 · 1444.12.14</span></div><p class="cite-detail">把默认目标阿朗松改成曼恩。英方三名盟友均打勾，法国一侧有五个封邑。</p><a class="cite-jump" href="#shot-run01_maine">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C26"><div class="cite-head"><span class="cite-num">[26] 法国对英宣战</span><span class="cite-kind">实机截图 · 1444.12.14</span></div><p class="cite-detail">宣战后外交页出现和谈入口。稳定度仍为零。</p><a class="cite-jump" href="#shot-run01_war">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C27"><div class="cite-head"><span class="cite-num">[27] 卡昂要塞</span><span class="cite-kind">实机截图 · 1444.12.14</span></div><p class="cite-detail">二级要塞处于启用状态。主力一万四千人，供给上限二十五。</p><a class="cite-jump" href="#shot-run01_caen">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C28"><div class="cite-head"><span class="cite-num">[28] 北线出发</span><span class="cite-kind">实机截图 · 1444.12.14</span></div><p class="cite-detail">比罗率王家陆军从巴黎出发，先经过沙特尔。</p><a class="cite-jump" href="#shot-run01_route">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C29"><div class="cite-head"><span class="cite-num">[29] 南线出发</span><span class="cite-kind">实机截图 · 1444.12.14</span></div><p class="cite-detail">佛兰德军已在阿马尼亚克。行军提示预计二十日进入波尔多，当地受拉布尔要塞影响。</p><a class="cite-jump" href="#shot-run01_bordeaux">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C30"><div class="cite-head"><span class="cite-num">[30] 首战交接</span><span class="cite-kind">实机截图 · 1445.1.2</span></div><p class="cite-detail">核实暂停日期。北线由比罗指挥，南线由迪努瓦指挥。</p><a class="cite-jump" href="#shot-run01_handoff">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C31"><div class="cite-head"><span class="cite-num">[31] 对英开战后</span><span class="cite-kind">存档验真 · 1445.1.2</span></div><p class="cite-detail">法兰西直辖二十省、252 发展度，五个封邑另计。没有贷款。</p><a class="cite-jump" href="#save-1445-1-2">定位正文证据 ↗</a></div><div class="cite-card" id="cite-C32"><div class="cite-head"><span class="cite-num">[32] 元旦自动档</span><span class="cite-kind">存档验真 · 1445.1.1</span></div><p class="cite-detail">英国有葡萄牙、蒂龙和阿尔斯特支援。阿拉贡是法国盟友，但没有参战。两支法军分别抵达卡昂和波尔多。</p><a class="cite-jump" href="#save-1445-1-1">定位正文证据 ↗</a></div></div>
+    </section>
+<section class="section" id="sec-chronicle"><h2 class="section-title"><span>⑥ 战役纪事（逐棒原始实录）</span><span>共 2 节</span></h2><article class="card"><h3>1444 年 12 月 14 日 · 收复曼恩之战</h3><p>开战前多看了一眼，蒂龙和阿尔斯特也来支援英格兰。比罗领一万四千人去卡昂，迪努瓦领一万一千人进军波尔多。</p></article><article class="card"><h3>1444 年 11 月 11 日 · 外交先行</h3><p>保留和普罗旺斯的盟约，争取阿拉贡。首日三项补给与上一局相同。</p></article></section>
+<section class="section" id="sec-saves"><h2 class="section-title"><span>⑦ 存档核验</span><span>3 份存档</span></h2>
+<p>以下数值取自表中日期的存档。战报和截图可能已推进到下一个存档日之前。仅用 cash、manpower 和 powerpoints 补充资源，国库与人力不作自然增长比较。</p>
+<div class="table-wrap"><table><thead><tr><th>日期</th><th>直辖省</th><th>发展度</th><th>科技</th><th>任务</th><th>国库</th><th>贷款</th><th>州内省份</th><th>已用行政容量</th></tr></thead><tbody><tr id="save-1445-1-2"><td>1445.1.2</td><td>20</td><td>252.0</td><td>4/4/4</td><td>0</td><td>1,498</td><td>0</td><td>20</td><td>198.5</td></tr><tr id="save-1445-1-1"><td>1445.1.1</td><td>20</td><td>252.0</td><td>4/4/4</td><td>0</td><td>1,498</td><td>0</td><td>20</td><td>198.5</td></tr><tr id="save-1444-11-11"><td>1444.11.11</td><td>20</td><td>252.0</td><td>3/3/3</td><td>0</td><td>67</td><td>0</td><td>20</td><td>198.5</td></tr></tbody></table></div>
+<div class="card" id="trend" hidden><canvas id="progress"></canvas></div></section>
+<section class="section" id="sec-gallery"><h2 class="section-title"><span>⑧ 实机图集 · 点击查看原图</span><span>共 28 张</span></h2><div class="gallery"><a class="shot-card" id="shot-run01_handoff" href="../../assets/FRA_Lab_0101/run01_handoff.webp" target="_blank" rel="noopener"><img loading="lazy" alt="首战交接" src="../../assets/FRA_Lab_0101/run01_handoff.webp"><div class="shot-cap"><strong>首战交接</strong><span>核实暂停日期。北线由比罗指挥，南线由迪努瓦指挥。</span></div></a><a class="shot-card" id="shot-run01_bordeaux" href="../../assets/FRA_Lab_0101/run01_bordeaux.webp" target="_blank" rel="noopener"><img loading="lazy" alt="南线出发" src="../../assets/FRA_Lab_0101/run01_bordeaux.webp"><div class="shot-cap"><strong>南线出发</strong><span>佛兰德军已在阿马尼亚克。行军提示预计二十日进入波尔多，当地受拉布尔要塞影响。</span></div></a><a class="shot-card" id="shot-run01_route" href="../../assets/FRA_Lab_0101/run01_route.webp" target="_blank" rel="noopener"><img loading="lazy" alt="北线出发" src="../../assets/FRA_Lab_0101/run01_route.webp"><div class="shot-cap"><strong>北线出发</strong><span>比罗率王家陆军从巴黎出发，先经过沙特尔。</span></div></a><a class="shot-card" id="shot-run01_caen" href="../../assets/FRA_Lab_0101/run01_caen.webp" target="_blank" rel="noopener"><img loading="lazy" alt="卡昂要塞" src="../../assets/FRA_Lab_0101/run01_caen.webp"><div class="shot-cap"><strong>卡昂要塞</strong><span>二级要塞处于启用状态。主力一万四千人，供给上限二十五。</span></div></a><a class="shot-card" id="shot-run01_war" href="../../assets/FRA_Lab_0101/run01_war.webp" target="_blank" rel="noopener"><img loading="lazy" alt="法国对英宣战" src="../../assets/FRA_Lab_0101/run01_war.webp"><div class="shot-cap"><strong>法国对英宣战</strong><span>宣战后外交页出现和谈入口。稳定度仍为零。</span></div></a><a class="shot-card" id="shot-run01_maine" href="../../assets/FRA_Lab_0101/run01_maine.webp" target="_blank" rel="noopener"><img loading="lazy" alt="收复曼恩" src="../../assets/FRA_Lab_0101/run01_maine.webp"><div class="shot-cap"><strong>收复曼恩</strong><span>把默认目标阿朗松改成曼恩。英方三名盟友均打勾，法国一侧有五个封邑。</span></div></a><a class="shot-card" id="shot-run01_declare" href="../../assets/FRA_Lab_0101/run01_declare.webp" target="_blank" rel="noopener"><img loading="lazy" alt="首月后重查参战方" src="../../assets/FRA_Lab_0101/run01_declare.webp"><div class="shot-cap"><strong>首月后重查参战方</strong><span>葡萄牙之外，蒂龙、阿尔斯特也会帮助英格兰。战前预测两边陆军分别为四万九千和五万四千。</span></div></a><a class="shot-card" id="shot-run01_rally" href="../../assets/FRA_Lab_0101/run01_rally.webp" target="_blank" rel="noopener"><img loading="lazy" alt="南线先动" src="../../assets/FRA_Lab_0101/run01_rally.webp"><div class="shot-cap"><strong>南线先动</strong><span>迪努瓦率一万一千人，先向英属波尔多以东的阿马尼亚克封邑移动。</span></div></a><a class="shot-card" id="shot-run01_dec3" href="../../assets/FRA_Lab_0101/run01_dec3.webp" target="_blank" rel="noopener"><img loading="lazy" alt="教宗的第一项决定" src="../../assets/FRA_Lab_0101/run01_dec3.webp"><div class="shot-cap"><strong>教宗的第一项决定</strong><span>金玺诏书使发展成本下降 5%。</span></div></a><a class="shot-card" id="shot-run01_dec2" href="../../assets/FRA_Lab_0101/run01_dec2.webp" target="_blank" rel="noopener"><img loading="lazy" alt="羞辱宿敌的理由" src="../../assets/FRA_Lab_0101/run01_dec2.webp"><div class="shot-cap"><strong>羞辱宿敌的理由</strong><span>月初出现三个新理由，目标均为羞辱。要收回失地，仍得点选收复核心。</span></div></a><a class="shot-card" id="shot-run01_check4" href="../../assets/FRA_Lab_0101/run01_check4.webp" target="_blank" rel="noopener"><img loading="lazy" alt="新教宗" src="../../assets/FRA_Lab_0101/run01_check4.webp"><div class="shot-cap"><strong>新教宗</strong><span>克莱孟七世忠于教宗国。查阅通知后继续推进日期。</span></div></a><a class="shot-card" id="shot-run01_nov" href="../../assets/FRA_Lab_0101/run01_nov.webp" target="_blank" rel="noopener"><img loading="lazy" alt="教廷的通知" src="../../assets/FRA_Lab_0101/run01_nov.webp"><div class="shot-cap"><strong>教廷的通知</strong><span>这条枢机消息只能确认，不纳入事件选项统计。</span></div></a><a class="shot-card" id="shot-run01_provence" href="../../assets/FRA_Lab_0101/run01_provence.webp" target="_blank" rel="noopener"><img loading="lazy" alt="普罗旺斯的盟约" src="../../assets/FRA_Lab_0101/run01_provence.webp"><div class="shot-cap"><strong>普罗旺斯的盟约</strong><span>法国外交页显示同盟。首日档外交段第 1660665 行起记录盟约，截止日写为 1453 年 7 月 18 日，首日有效。</span></div></a><a class="shot-card" id="shot-run01_curry" href="../../assets/FRA_Lab_0101/run01_curry.webp" target="_blank" rel="noopener"><img loading="lazy" alt="普罗旺斯的人情" src="../../assets/FRA_Lab_0101/run01_curry.webp"><div class="shot-cap"><strong>普罗旺斯的人情</strong><span>派外交官积累人情，以便逐步换取信任。</span></div></a><a class="shot-card" id="shot-run01_prep" href="../../assets/FRA_Lab_0101/run01_prep.webp" target="_blank" rel="noopener"><img loading="lazy" alt="阿拉贡的回信" src="../../assets/FRA_Lab_0101/run01_prep.webp"><div class="shot-cap"><strong>阿拉贡的回信</strong><span>对方同意结盟。外交关系会超出上限，需要权衡点数开销。</span></div></a><a class="shot-card" id="shot-run01_rivals" href="../../assets/FRA_Lab_0101/run01_rivals.webp" target="_blank" rel="noopener"><img loading="lazy" alt="三面树敌" src="../../assets/FRA_Lab_0101/run01_rivals.webp"><div class="shot-cap"><strong>三面树敌</strong><span>英格兰、勃艮第和卡斯蒂利亚都把我们列为宿敌。</span></div></a><a class="shot-card" id="shot-run01_engwar" href="../../assets/FRA_Lab_0101/run01_engwar.webp" target="_blank" rel="noopener"><img loading="lazy" alt="首日先看能不能打" src="../../assets/FRA_Lab_0101/run01_engwar.webp"><div class="shot-cap"><strong>首日先看能不能打</strong><span>英格兰有葡萄牙支持。已有收复核心的理由，但游戏首月限制宣战。</span></div></a><a class="shot-card" id="shot-run01_generals" href="../../assets/FRA_Lab_0101/run01_generals.webp" target="_blank" rel="noopener"><img loading="lazy" alt="分配两名将领" src="../../assets/FRA_Lab_0101/run01_generals.webp"><div class="shot-cap"><strong>分配两名将领</strong><span>让比罗带王家陆军攻堡，让迪努瓦率佛兰德军在南方作战。</span></div></a><a class="shot-card" id="shot-run01_aquitaine" href="../../assets/FRA_Lab_0101/run01_aquitaine.webp" target="_blank" rel="noopener"><img loading="lazy" alt="阿基坦的另一条路" src="../../assets/FRA_Lab_0101/run01_aquitaine.webp"><div class="shot-cap"><strong>阿基坦的另一条路</strong><span>波尔多和拉布尔允许法军直接占领来达成条件。</span></div></a><a class="shot-card" id="shot-run01_normandy" href="../../assets/FRA_Lab_0101/run01_normandy.webp" target="_blank" rel="noopener"><img loading="lazy" alt="诺曼底的条件" src="../../assets/FRA_Lab_0101/run01_normandy.webp"><div class="shot-cap"><strong>诺曼底的条件</strong><span>英格兰手里的省份需要转为法兰西或符合条件的属国所有。</span></div></a><a class="shot-card" id="shot-run01_dipad" href="../../assets/FRA_Lab_0101/run01_dipad.webp" target="_blank" rel="noopener"><img loading="lazy" alt="外交顾问" src="../../assets/FRA_Lab_0101/run01_dipad.webp"><div class="shot-cap"><strong>外交顾问</strong><span>雇用二级顾问，每月两金，改善关系提高 20%。</span></div></a><a class="shot-card" id="shot-run01_three4" href="../../assets/FRA_Lab_0101/run01_three4.webp" target="_blank" rel="noopener"><img loading="lazy" alt="三科四级" src="../../assets/FRA_Lab_0101/run01_three4.webp"><div class="shot-cap"><strong>三科四级</strong><span>行政、外交和军事分别剩下 241、253、236 点。</span></div></a><a class="shot-card" id="shot-run01_milup" href="../../assets/FRA_Lab_0101/run01_milup.webp" target="_blank" rel="noopener"><img loading="lazy" alt="先把军科升到四级" src="../../assets/FRA_Lab_0101/run01_milup.webp"><div class="shot-cap"><strong>先把军科升到四级</strong><span>军事战术提升 0.25，陆军士气增加 0.50。</span></div></a><a class="shot-card" id="shot-run01_fra0101_03_powerpoints_result" href="../../assets/FRA_Lab_0101/run01_fra0101_03_powerpoints_result.webp" target="_blank" rel="noopener"><img loading="lazy" alt="powerpoints 750 回执" src="../../assets/FRA_Lab_0101/run01_fra0101_03_powerpoints_result.webp"><div class="shot-cap"><strong>powerpoints 750 回执</strong><span>三项由 84、98、84 升至 834、848、834，未溢出。</span></div></a><a class="shot-card" id="shot-run01_fra0101_02_manpower_result" href="../../assets/FRA_Lab_0101/run01_fra0101_02_manpower_result.webp" target="_blank" rel="noopener"><img loading="lazy" alt="manpower 50 回执" src="../../assets/FRA_Lab_0101/run01_fra0101_02_manpower_result.webp"><div class="shot-cap"><strong>manpower 50 回执</strong><span>人力由 11,798 升至 61,798。</span></div></a><a class="shot-card" id="shot-run01_fra0101_01_cash_result" href="../../assets/FRA_Lab_0101/run01_fra0101_01_cash_result.webp" target="_blank" rel="noopener"><img loading="lazy" alt="cash 1500 回执" src="../../assets/FRA_Lab_0101/run01_fra0101_01_cash_result.webp"><div class="shot-cap"><strong>cash 1500 回执</strong><span>国库由 66 金升至 1,566 金，显示取整。</span></div></a><a class="shot-card" id="shot-run01_hundred" href="../../assets/FRA_Lab_0101/run01_hundred.webp" target="_blank" rel="noopener"><img loading="lazy" alt="法兰西百年战争" src="../../assets/FRA_Lab_0101/run01_hundred.webp"><div class="shot-cap"><strong>法兰西百年战争</strong><span>开局介绍只有一个确认选项。三科点数 84、98、84。</span></div></a><a class="shot-card" id="shot-run01_start" href="../../assets/FRA_Lab_0101/run01_start.webp" target="_blank" rel="noopener"><img loading="lazy" alt="法兰西普通新局" src="../../assets/FRA_Lab_0101/run01_start.webp"><div class="shot-cap"><strong>法兰西普通新局</strong><span>选择 1444 年 11 月 11 日的法兰西，普通模式。</span></div></a></div></section></main>
+
+  <script>
+    (function() {
+      if (typeof Chart === 'undefined') return;
+      const gCol = 'rgba(255,255,255,0.08)';
+      const tCol = '#93a3bc';
+      const elTime = document.getElementById('cTimeAlloc');
+      if (elTime) {
+        new Chart(elTime, {
+          type: 'bar',
+          data: {
+            labels: ["外交与首战部署 (1444.11.11 – 1445.1.2)"],
+            datasets: [
+              { label: '空闲等待 (%)', data: [25.3], backgroundColor: 'rgba(255,179,71,0.78)', borderColor: '#ffb347', borderWidth: 1 },
+              { label: '打仗操控部队 (%)', data: [15.7], backgroundColor: 'rgba(255,107,107,0.78)', borderColor: '#ff6b6b', borderWidth: 1 },
+              { label: '发展经济与内政 (%)', data: [59.0], backgroundColor: 'rgba(61,220,151,0.78)', borderColor: '#3ddc97', borderWidth: 1 }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: '#e6ecf5' } } },
+            scales: {
+              x: { stacked: true, ticks: { color: tCol }, grid: { color: gCol } },
+              y: { stacked: true, max: 100, ticks: { color: tCol, callback: v => v + '%' }, grid: { color: gCol }, title: { display: true, text: '时间占比 (%)', color: '#e0b84c' } }
+            }
+          }
+        });
+      }
+      const elEv = document.getElementById('cEventAudit');
+      if (elEv) {
+        new Chart(elEv, {
+          type: 'bar',
+          data: {
+            labels: ["General 原版通用事件", "Mod 全局事件", "国家专属与特殊事件"],
+            datasets: [
+              { label: '已观测事件数（次）', data: [0.0, 0.0, 1.0], backgroundColor: 'rgba(90,169,255,0.72)', borderColor: '#5aa9ff', borderWidth: 1, yAxisID: 'y' },
+              { label: '估算平均文本量（字）', data: [0.0, 0.0, 209.0], backgroundColor: 'rgba(224,184,76,0.72)', borderColor: '#e0b84c', borderWidth: 1, yAxisID: 'y1' }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: '#e6ecf5' } } },
+            scales: {
+              x: { ticks: { color: tCol }, grid: { color: gCol } },
+              y: { position: 'left', beginAtZero: true, ticks: { color: '#5aa9ff' }, grid: { color: gCol }, title: { display: true, text: '事件次数', color: '#5aa9ff' } },
+              y1: { position: 'right', beginAtZero: true, ticks: { color: '#e0b84c' }, grid: { drawOnChartArea: false }, title: { display: true, text: '平均文本量（字）', color: '#e0b84c' } }
+            }
+          }
+        });
+      }
+    })();
+  </script>
+<script>const a=[["1444.11.11", 20, 252.0], ["1445.1.1", 20, 252.0], ["1445.1.2", 20, 252.0]]; if(a.length>1 && window.Chart){document.querySelector('#trend').hidden=false;Chart.defaults.color='#cfdbef';new Chart(document.querySelector('#progress'),{type:'line',data:{labels:a.map(x=>x[0]),datasets:[{label:'直辖省',data:a.map(x=>x[1]),borderColor:'#e0b84c',yAxisID:'y'},{label:'发展度',data:a.map(x=>x[2]),borderColor:'#5aa9ff',yAxisID:'dev'}]},options:{scales:{dev:{position:'right'}}}})} </script><!-- REPORT_NAV_START -->
+<style id="report-ux-nav-style">
+body:has(.lightbox.open) .report-float-nav{display:none} @media screen {body .report-float-nav[hidden]{display:none}}
+  .report-nav-dock-top {
+    position: fixed;
+    top: 12px;
+    right: 16px;
+    z-index: 9990;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: rgba(13, 16, 22, 0.88);
+    border: 1px solid rgba(106, 166, 255, 0.35);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(8px);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  }
+  .report-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    color: #e8edf5;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.12s ease, filter 0.12s ease;
+  }
+  .report-nav-pill:hover {
+    border-color: #6aa6ff;
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+  .report-nav-home {
+    background: #34c77b;
+    color: #07130d !important;
+    border-color: rgba(52, 199, 123, 0.8);
+  }
+  .report-nav-home:hover {
+    filter: brightness(1.08);
+    color: #07130d !important;
+  }
+  .report-float-nav {
+    position: fixed;
+    right: 20px;
+    bottom: 22px;
+    z-index: 9990;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  }
+  .report-float-btn {
+    appearance: none;
+    border: 1px solid #6aa6ff;
+    background: rgba(16, 21, 32, 0.94);
+    color: #eef3fb;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+    backdrop-filter: blur(8px);
+    transition: transform 0.12s ease;
+    display: none;
+  }
+  .report-float-btn:hover { transform: translateY(-2px); }
+  .report-float-btn.show { display: inline-flex; align-items: center; gap: 6px; }
+  .report-float-btn-back {
+    background: #6aa6ff;
+    color: #08101c !important;
+    border-color: #6aa6ff;
+  }
+  .report-flash-origin {
+    outline: 2px solid #34c77b !important;
+    background: rgba(52, 199, 123, 0.14) !important;
+    border-radius: 6px;
+    transition: background 0.5s ease;
+  }
+  @media print {
+    .report-nav-dock-top, .report-float-nav { display: none !important; }
+  }
+</style>
+
+<div hidden class="report-float-nav" aria-label="页内快速返回">
+  <button type="button" class="report-float-btn report-float-btn-back" id="report-btn-jump-back">↩ 返回刚才阅读处 (Esc)</button>
+  <button type="button" class="report-float-btn" id="report-btn-scroll-top">↑ 回到顶部</button>
+</div>
+<script id="report-ux-nav" data-url="./">
+(function() {
+  if (location.port==='8788' || window.__opsUxNavBound) return;
+  window.__opsUxNavBound = true;
+  document.querySelector('.report-float-nav').hidden=false;
+
+  let lastOriginEl = null;
+  let lastOriginY = null;
+  const backBtn = document.getElementById('report-btn-jump-back');
+  const topBtn = document.getElementById('report-btn-scroll-top');
+  const histBtn = document.getElementById('report-btn-hist-back');
+
+  if (histBtn) {
+    histBtn.addEventListener('click', function() {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = '../../';
+      }
+    });
+  }
+
+  function rememberOrigin(el) {
+    lastOriginEl = (el && el.closest && el.closest('p, li, tr, blockquote, aside, section, div')) || el || null;
+    lastOriginY = window.scrollY;
+    if (backBtn) backBtn.classList.add('show');
+  }
+
+  function jumpBackToOrigin() {
+    if (lastOriginEl && document.body.contains(lastOriginEl)) {
+      lastOriginEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      lastOriginEl.classList.remove('report-flash-origin');
+      void lastOriginEl.offsetWidth;
+      lastOriginEl.classList.add('report-flash-origin');
+      setTimeout(function() {
+        if (lastOriginEl) lastOriginEl.classList.remove('report-flash-origin');
+      }, 2000);
+    } else if (lastOriginY !== null) {
+      window.scrollTo({ top: lastOriginY, behavior: 'smooth' });
+    }
+    if (backBtn) backBtn.classList.remove('show');
+  }
+
+  if (backBtn) backBtn.addEventListener('click', jumpBackToOrigin);
+  if (topBtn) {
+    topBtn.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // Intercept in-page anchor / citation links to record origin & push browser history
+  document.addEventListener('click', function(ev) {
+    const a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    const rawHref = a.getAttribute('href') || '';
+    if (!rawHref || rawHref === '#') return;
+    const targetId = decodeURIComponent(rawHref.slice(1));
+    const targetEl = document.getElementById(targetId);
+    if (!targetEl) return;
+    rememberOrigin(a);
+    for(let d=targetEl.closest('details');d;d=d.parentElement.closest('details')) d.open=true;
+    ev.preventDefault();
+    targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    targetEl.classList.remove('report-flash-origin');
+    void targetEl.offsetWidth;
+    targetEl.classList.add('report-flash-origin');
+    setTimeout(function() { targetEl.classList.remove('report-flash-origin'); }, 1800);
+    if (window.location.hash !== rawHref) {
+      try { window.history.pushState({ opsAnchor: targetId, prevY: lastOriginY }, '', rawHref); } catch (e) {}
+    }
+  }, true);
+
+  // Wrap common switchTab(id) if present on page to sync browser history
+  if (typeof window.switchTab === 'function' && !window.switchTab.__opsWrapped) {
+    const origSwitch = window.switchTab;
+    const wrapped = function(id, fromPop) {
+      origSwitch(id);
+      if (!fromPop && window.location.hash !== '#' + id) {
+        try { window.history.pushState({ opsTab: id }, '', '#' + id); } catch (e) {}
+      }
+      if (backBtn) backBtn.classList.remove('show');
+    };
+    wrapped.__opsWrapped = true;
+    window.switchTab = wrapped;
+  }
+
+  window.addEventListener('popstate', function(ev) {
+    const st = ev.state || {};
+    if (st.opsTab && typeof window.switchTab === 'function') {
+      window.switchTab(st.opsTab, true);
+      return;
+    }
+    const h = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : '';
+    if (h) {
+      const el = document.getElementById(h);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else if (typeof st.prevY === 'number') {
+      window.scrollTo({ top: st.prevY, behavior: 'smooth' });
+    }
+  });
+
+  window.addEventListener('keydown', function(e) {
+    if (document.querySelector('.lightbox.open')) return;
+    if (e.key === 'Escape' && backBtn && backBtn.classList.contains('show')) {
+      jumpBackToOrigin();
+    }
+  }, true);
+
+  window.addEventListener('scroll', function() {
+    if (topBtn) topBtn.classList.toggle('show', window.scrollY > 360);
+  }, { passive: true });
+})();
+</script>
+<!-- REPORT_NAV_END -->
+</body></html>
